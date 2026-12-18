@@ -1,0 +1,221 @@
+\section{The cuts in the original Gray order}\label{sec:construction}
+
+Use $n=13+3q$, $m=n+2$, with $q\geq0$. Bit positions are numbered
+from zero at the right. The A sweep starts at $S$ and the B sweep at
+$T$. A cut pair is written in pivot--exit order regardless of its
+spatial sign.
+
+\subsection{Rows and their directions}\label{subsec:bkvrows}
+
+For suffix width $w$ and run length $j$, define the row
+\[
+ R(w,j)=[(2^j-1)2^w+x\mid x\text{ runs through }Z_w].
+\]
+At total width $m$ this row prefixes $0^{m-w-j}1^j$ to $Z_w$.
+For a nonempty list $X$ write $H(X)$ for its first singleton,
+$D(X)$ for its remaining list, $\overleftarrow{X}$ for its reverse,
+and $I_j(X)=X$ for even $j$, $I_j(X)=\overleftarrow{X}$ for odd $j$.
+Juxtaposition denotes concatenation and $\mathop{\|}_{j=1}^{a}$
+concatenates in increasing order, with the empty concatenation allowed.
+
+The following version of the BKV recurrence fixes the edge directions
+and suffices to reproduce the finite checks below.
+The base lists are $Z_0=Z_1=Z_2=[0]$ and $Z_3=[0,1]$.
+For $m\geq4$ put $C_m=[1,0]$ if $4\mid m$ and $C_m=[0]$ otherwise.
+Then $Z_m$ is the concatenation of $\Delta_5,\Delta_9,\ldots$
+increasing up to $m$, followed by $C_m$, followed by the groups
+$\Delta_r$ with $3\leq r\leq m$ and $r\equiv3\pmod4$ in decreasing
+order. Each $\Delta_r$ depends on $m$. Apply the first applicable rule
+in this list, setting $w=m-r$ and $a=(r-3)/2$.
+\begin{enumerate}
+\item $r=3$. Take $\Delta_3=R(m-3,1)$.
+\item $r\equiv1\pmod4$ and $r\ne m-1$. Take
+\[
+ \Delta_r=\left(\mathop{\|}_{j=1}^{a} I_j(R(w+1,j))\right)
+ \overleftarrow{\left(\mathop{\|}_{j=1}^{a+1} I_j(R(w,j))\right)}.
+\]
+\item $r=m-1$. Put $k=(m-4)/2$ and $d=1$ if $r\equiv1\pmod4$,
+$d=0$ otherwise. Take
+\[
+ \left(\mathop{\|}_{j=1}^{k}R(2,j)\right)R(1,k+1)
+ \overleftarrow{\left(\mathop{\|}_{j=1}^{k}
+ I_{j-d}\bigl(R(0,j+1)R(1,j)\bigr)\right)}.
+\]
+Append $R(0,1)$ when $d=1$.
+\item $r=m-2$. Use
+$\bigl(\mathop{\|}_{j=1}^{a} I_{j-1}(R(3,j))\bigr)
+\overleftarrow{\bigl(\mathop{\|}_{j=1}^{a+1}R(2,j)\bigr)}$.
+\item $r=m$. Use
+$\bigl(\mathop{\|}_{j=1}^{a}R(1,j)\bigr)
+\overleftarrow{\bigl(\mathop{\|}_{j=1}^{a+1}R(0,j)\bigr)}$.
+\item In every remaining case take
+\[
+ \left(\mathop{\|}_{j=1}^{a+1}H(R(w,j))\right)
+ \left(\mathop{\|}_{j=a,a-1,\ldots,1}
+ I_j\bigl(D(R(w,j+1))R(w+1,j)\bigr)\right)D(R(w,1)).
+\]
+\end{enumerate}
+In particular, $\Delta_5$ starts with $0001\,\overleftarrow{Z_{m-4}}$
+in the dimensions used here, and $\Delta_3=001Z_{m-3}$.
+For an interior odd $r\geq5$ with $r+3\leq m$, the short-prefix
+$j=1$ row $\overleftarrow{R(m-r+1,1)}$ and the long-prefix list
+$D(R(m-r,1))$ each form a contiguous interval of $\Delta_r$.
+In rule 2 this follows from $I_1$ and the subsequent reversal of the
+right half. In rule 6 the reversed pair with $j=1$ contains the
+entire reversed short-prefix row, and the final term is the required
+long-prefix list.
+
+\subsection{A finite test for all widths}\label{subsec:bkvprofile}
+
+Let $P_m$ be the list obtained from $Z_m$ by replacing integers greater
+than 73 by a dot and merging consecutive dots. Two retained integers
+next to each other in $P_m$ form an original directed edge. We show
+\[
+                           P_{m+4}=P_m\qquad(m\geq32).
+\]
+If $m-r\geq7$, every word in $\Delta_r$ is at least $2^7$.
+Thus the group contributes a single dot. In particular, the increasing
+and decreasing halves each contain an exterior group contributing a dot.
+
+For the groups with $m-r<7$, compare $(m,r)$ with $(m+4,r+4)$.
+The suffix width $w$ and the choice of rule stay fixed. Each row at a
+fixed $j$, including its first word, tail and orientation, is identical
+in the two groups. Whenever $j\geq7$ the row contains only words above
+73. Each increasing $j$ loop gains two terms at its large-index end;
+the same statement holds before applying reversal. In this range
+$r\geq m-6\geq26$, so every old loop already includes $j=7$.
+The head loop in rule 6 ends in a dot. In its loop of paired rows the
+full short-prefix row is nonempty even if the preceding tail is empty;
+all sufficiently large pairs therefore contribute a dot. The isolated
+maximal row of rule 3 is also a dot at both widths. Consequently extending
+any of the loops leaves its projected list unchanged.
+The increasing half has the extra initial group $\Delta_5$ at the
+larger width, and the decreasing half has the extra final $\Delta_3$.
+Both merge with an exterior dot. The central list $C_m$ stays fixed.
+This proves periodicity, retaining the original adjacency across group
+boundaries.
+
+Here are the four complete base profiles. Each line of numbers continues
+the preceding one until the next width. A dot occupies one position.
+\begin{center}\small\ttfamily
+\begin{tabular}{r@{\quad}l}
+32 & . 18 16 17 49 48 50 . 56 57 25 24 8 9 1 0 4 12 28 60 .\\
+   & 63 62 30 31 15 14 6 7 3 2 34 . 73 72 64 65 67 66 70 68 . 35 33 32 36 .\\
+33 & . 36 32 33 35 34 . 50 48 49 17 16 18 2 6 14 30 62 . 63 31 15 7 3 1 0\\
+   & 8 9 25 24 56 57 . 60 28 12 4 68 . 70 66 67 65 64 72 73 .\\
+34 & . 73 72 64 65 67 66 70 68 . 34 35 33 32 36 4 12 28 60 . 62 63 31 30\\
+   & 14 15 7 6 2 3 1 0 8 24 56 . 57 49 48 50 18 16 17 25 9 .\\
+35 & . 68 70 66 67 65 64 72 73 9 8 24 25 57 56 . 60 28 12 4 0 2 6 14 30 62 .\\
+   & 63 31 15 7 3 1 17 49 . 36 32 33 35 34 50 48 16 18 .\\
+\end{tabular}
+\end{center}
+These lists can be computed from the six rules using only $Z_0,\ldots,Z_7$.
+Skip a whole group if $m-r\geq7$. Otherwise, compute each row, first
+word or tail from its small suffix list, project the resulting pieces,
+and merge dots on concatenation. In particular a first word is removed
+from its row before consecutive dots are merged.
+
+\subsection{Coordinates, signs and spatial order}\label{subsec:bkvspatial}
+
+Let
+\[
+ T(L,h,u)=u+\sum_{j=0}^{h-1}2^{L+3j}.
+\]
+This prefixes $h$ copies of $001$ to the width-$L$ suffix $u$.
+Any additional leading zeros leave the integer unchanged.
+Apply $T$ to an ordered pair by applying it to each coordinate.
+Define the periodic sequences
+\[
+ (a_0,a_1,a_2,a_3)=(2,3,1,0),\qquad
+ (b_0,b_1,b_2,b_3)=(72,73,72,64),
+\]
+with all subscripts reduced modulo four.
+
+The A sweep visits the special tags $A_8,A_5$, followed by the
+$q$ ordinary tags $A_{11+3i}$ in order $i=0,\ldots,q-1$.
+Their respective pivot--exit pairs are
+\[
+ T(11,q+1,(36,32)),\quad T(11,q+1,(0,2)),\quad
+ T(14+3i,q-i,(a_i,a_{i+1})).
+\]
+They all occur in $\Delta_5$ with negative sign and in exactly the
+displayed order. To verify this, remove the outer $0001$, which
+reverses the order. Inside $Z_{11}$ the pair $(0,2)$ has consecutive
+zero-based ranks 39 and 40, and $(36,32)$ has ranks 59 and 60.
+For $L=14+3i$, $(a_i,a_{i+1})$ is a forward edge in $Z_L$.
+In $P_L$ its first coordinate has position $14,23,28,20$ when
+$L\equiv0,1,2,3\pmod4$, respectively, with positions numbered from
+zero. These entries follow from the four displayed profiles and the
+same six-rule evaluation at $L=14,17,20,23,26,29$. This pair lies
+strictly before the final $001Z_{L-3}$, whose words are at least
+$2^{L-3}$. At each step the older cuts lie inside that final row
+with their common prefix added, so the new low pair precedes all
+older cuts. The outer reversal gives the asserted negative signs
+and spatial order.
+
+The B sweep begins with $B_9=T(12,q+1,(73,72))$. It then visits
+$B_{12+3(q-t)}$ for $t=0,\ldots,q$. For $t<q$ its pair is
+$T(12,q-t,(b_t,b_{t+1}))$. Put $p=6+3t$ and
+$r=p$ if $p$ is odd, $r=p+1$ if $p$ is even. Both words start with
+$0^{p-1}1(001)^{q-t-1}$ and have a 12-bit suffix. In $Z_{12}$ the
+three labels $73,72,64$ have successive ranks 94, 95, 96. Thus all
+the needed pairs occur even after the first word has been removed
+from the 12-bit list. The successive $001$ suffix intervals preserve
+this three-word interval, which still lies past the first word in the
+larger list. The interior-row observation in
+Section~\ref{subsec:bkvrows} puts it in $\Delta_r$, reversed for even
+$p$ and forward for odd $p$. Its sign as $t\bmod4$ runs through
+$0,1,2,3$ is $+,+,-,-$. Distinct values of $t$ have strictly
+increasing $r$. Thus the $t\equiv1,2\pmod4$ cuts occur in increasing
+$t$ before the center and the $t\equiv0,3\pmod4$ cuts in decreasing
+$t$ after it. The bounds $7\leq r\leq m-11$ separate them from
+$\Delta_5$, $\Delta_3$ and the central window.
+The initial $B_9$ occurs positively in the final group $\Delta_3$ by
+the same successive $001$ suffix intervals.
+
+Write $A_*$ for the next A cut, at bit $n-2$, and $F_1,F_2$ for the
+succeeding A cuts, omitting $F_2$ in the last two residues. The final
+B cut is $B_{12}$. All these words have values at most 73. The fourth
+column gives the pivot--exit pairs of the final A cuts in temporal order.
+\begin{center}\small
+\begin{tabular}{c|cccl}
+$q\bmod4$ & $B_{12}$ & $A_*$ & $F_1\ ;\ F_2$ & spatial order\\ \hline
+0 & $(72,73)$ & $(2,6)$ & $(4,0)\ ;\ (64,65)$ & $F_2^-,B_{12}^+,F_1^+,A_*^+$\\
+1 & $(73,72)$ & $(3,1)$ & $(17,16)\ ;\ (0,8)$ & $B_{12}^+,A_*^+,F_2^+,F_1^-$\\
+2 & $(72,64)$ & $(1,3)$ & $(67,66)$ & $A_*^-,F_1^-,B_{12}^-$\\
+3 & $(64,72)$ & $(0,1)$ & $(65,64)$ & $A_*^-,B_{12}^-,F_1^-$
+\end{tabular}
+\end{center}
+In spatial order the starting positions of these directed edges in
+$P_m$ are, respectively, $(5,7,19,21)$, $(1,29,31,41)$,
+$(23,40,43)$ and $(14,34,35)$. The same positions follow by direct
+evaluation at $m=15,18,21,24,27,30$. Every group outside the central
+window $m-r<7$ contributes only a dot, so the listed edges are
+internal to that window together with $C_m$. In the last row of the
+table two consecutive cuts share the word 64.
+
+\subsection{The added edges}\label{subsec:bkvbridges}
+
+Initially A is $T(11,q+1,292)$ and B is $T(12,q+1,585)$, by the
+recurrence $V_{w+3}=2^w+V_w$. A reaches the $A_8$ pivot by erasing
+bit 8, then reaches the $A_5$ pivot from the $A_8$ exit by erasing
+bit 5. Before ordinary A step $i$ the current exit is
+$T(11+3i,q-i+1,a_i)$. Erasing bit $11+3i$ gives the required pivot
+$T(14+3i,q-i,a_i)$. The new exit has the latter prefix and suffix
+$a_{i+1}$. This induction ends at $T(11+3q,1,a_q)$ even when $q=0$.
+Erasing the remaining high bit gives the $A_*$ pivot $a_q$.
+
+B reaches $B_9$ by erasing bit 9. Before its next step $t$ the current
+exit is $T(12,q+1-t,b_t)$. Erasing its highest bit $12+3(q-t)$ gives
+$T(12,q-t,b_t)$, the next pivot, and the exit has suffix $b_{t+1}$.
+This also describes $t=q$, since the two values of $B_{12}$ in the
+table are $b_q,b_{q+1}$. Every erased bit lies above the retained
+suffix, so each claimed operation changes exactly one coordinate.
+
+It remains to follow the final A cuts. In the four rows the $A_*$
+exits are $6,1,3,1$. Their respective next pivots are $4,17,67,65$,
+differing in bits $1,4,6,6$. In the first two rows the $F_1$ exits
+$0,16$ reach the $F_2$ pivots $64,0$ in bits 6 and 4. The final
+A exits $65,8,66,64$ join the final B exits $73,72,64,72$ in bits
+$3,6,1,3$, respectively. This verifies every bridge in the two sweeps,
+including the closing bridge.

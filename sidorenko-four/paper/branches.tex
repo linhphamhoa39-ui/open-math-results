@@ -1,0 +1,135 @@
+\section{Four rows on small components}
+The following finite observation applies to both packing sizes. Besides
+copies of $D$, allow at most one component $K$ on $w,p,x,y,z,a,b,c,d$
+with five edges
+\[
+ wxyz,\quad pxyz,\quad abcd,\quad wpab,\quad wpcd.
+\]
+Its transversal number is three. For example $\{w,x,a\}$ is a
+transversal. A two-set needs one point from $abcd$, while the remaining
+point must belong to $xyz$ to hit both of the first two edges; it then
+misses one of the last two edges. The vertices $w,p$ have degree three,
+and all others have degree two.
+\begin{lemma}\label{finite}
+Place four labelled triples on a disjoint union of copies of $D$ and
+at most one $K$, respecting the degree cap four after adding each
+occurrence. There is a minimum transversal of the union meeting all
+four triples, unless all twelve incidences belong to a single $D$.
+\end{lemma}
+\begin{proof}
+Join each row to the components it meets. Testing the pairs on $D$ and the triples on $K$ yields 12 and 40
+minimum transversals, respectively. Their unions cover all points of
+the respective components. Thus a matching of rows to distinct components
+suffices. Otherwise Hall's theorem gives a set $S$ maximizing the
+positive deficiency $|S|-|N(S)|$. For every set $A$ of rows outside
+$S$, maximality gives $|N(A)\setminus N(S)|\ge |A|$. These outside
+rows can therefore be matched off $N(S)$. It suffices to cover the full
+triples in $S$ on its at most $|S|-1\le3$ components. Adding unused
+components embeds them in $3D$ or $K+2D$.
+
+Here is the finite check on either host. Enumerate its minimum
+transversals as unions of local minima. For each admissible ordered
+prefix $A_1,A_2,A_3$, keep the family $\mathcal C$ of these
+transversals meeting each row in the prefix. The same check on prefixes
+of lengths one and two also gives $\mathcal C\ne\varnothing$.
+A fourth row defeats every member of $\mathcal C$ precisely when its
+three points lie outside $\bigcup\mathcal C$. Test every triple there
+whose points each have remaining capacity $4-\deg(v)-\#\{i:v\in A_i\}>0$.
+
+The table gives the counts after identifying the first two ordered rows
+under symmetries of the labelled component descriptions. All three-row
+prefixes have a survivor. Each losing fourth-row extension puts all
+four rows on one $D$, so in that case $S$ contains all four rows.
+\[
+\begin{array}{c|rrrr}
+ & \text{minima} & \text{two-row orbits} & \text{three-row tests}
+ & \text{losing extensions}\\ \hline
+ 3D & 1728 & 229 & 164083 & 2\\
+ K+2D & 5760 & 2839 & 3140821 & 2
+\end{array}
+\]
+The accompanying listing \texttt{four\_rows.py} implements these loops.
+A separate check combines local row profiles over arbitrary numbers of
+components (\texttt{packing.cpp}).
+\end{proof}
+
+\section{The packing of size $m$}
+Here $R$ has $6m+3$ vertices, $3m+2$ edges and $\tau(R)=2m+1$ by the
+first transversal bound and the counterexample inequality. Delete a
+degree-three vertex $p$. The result has $6m+2$ vertices, $3m-1$ edges
+and transversal number at least $2m$. It achieves equality in the first
+bound. Counting vertices and edges in its equality characterization gives
+two disjoint four-edges $X,Y$ and $m-1$ copies of $D$.
+
+Restore the three edges of $p$. Their nine other positions include
+all eight vertices of $X\cup Y$, since every vertex of $R$ had degree
+at least two. If the ninth position lies in a $D$, choose a minimum
+transversal of that component through the indicated point. The other
+two rows are disjoint triples on $X\cup Y$. They can be met by one
+point from each of $X,Y$: failure would require both triples to lie
+wholly in the same four-set. Thus a minimum transversal before restoring
+$p$ meets all three new edges, contrary to $\tau(R)=2m+1$.
+
+The ninth position repeats a point $w$ of, say, $X$. Choosing $w$
+meets two rows. The remaining row must be wholly contained in $X$,
+since otherwise one point of $Y$ finishes the transversal. It consists
+of the other three points of $X$. The remaining four positions next
+to the two occurrences of $w$ exhaust $Y$. This identifies the restored
+nine-vertex component with $K$. For any centre in $C$,
+Lemma~\ref{finite} now gives either a saved point or the separated
+seven-vertex configuration. Both are impossible.
+
+\section{The packing of size $m-1$}
+Here $R$ has $6m+4$ vertices and $3m+6$ edges. Its transversal number
+is $2m+2$, attaining the subcubic bound. By Lemma~\ref{mixed}, the
+degree-two points lie in copies of $D$. The remaining sixteen points
+form a cubic four-graph $Q$ with twelve edges. Transversal numbers
+add across disjoint components, so $\tau(Q)=6$. There are $m-2$ copies
+of $D$, hence $m\ge2$ and the packing has a centre.
+
+Fix a centre $s$. Any point $q$ of $Q$ in one of its rows occurs only
+once in the entire collection of rows of all centres, since its degree
+in $R$ is three. Its star has degree four in $H$ and meets no other
+centre's star. Replace $s$ by $q$. This preserves the maximum size of
+the packing. The new residual therefore also decomposes into doubled
+triangles and cubic components. Its three edges through $s$ come from
+the three rows omitting $q$. Every vertex in these rows must now have
+degree three, since it is in the same component as $s$.
+
+Each old $D$ remains intact during this exchange, because the three
+deleted residual edges through $q$ were in $Q$. If one of its vertices
+occurs in a surviving row, all six vertices must now have degree three.
+Thus the other three rows contain either no triangle points or exactly
+the six distinct points of one doubled triangle, each occurring once.
+
+Suppose that the rows contain both kinds of points. Let $k$ be the total
+number of positions in $Q$. For every row with $t>0$ such positions,
+omitting that row gives $k-t\in\{3,9\}$. When $k\ge10$, all triangle
+positions must belong to each row that meets $Q$, though at least two
+rows meet $Q$. This is impossible. Otherwise $4\le k\le6$ and every
+row meeting $Q$ contains $k-3$ of its points. This excludes $k=5$.
+For $k=4$, each row has one cubic point and two triangle points. Any two
+rows survive a common omission, so their triangle points are disjoint
+and belong to the same $D$. This would place eight distinct points in
+a six-set. For $k=6$, two rows lie in $Q$ and two partition a $D$.
+Choose any point of the first triangle row. The second row has three
+points, so it contains a point outside the chosen vertex pair. These
+two points form a minimum transversal of $D$. Choose $q,r$ in the two different cubic rows. Upon
+exchanging $q$ for $s$, the vertex $r$ gains one edge and has degree
+three both before and after. Exactly one old edge therefore contained
+$q,r$ together. Deleting both points removes five of the twelve
+edges of $Q$. The subcubic bound on the remaining fourteen points and
+seven edges gives $\tau\le\lfloor14/4+7/6\rfloor=4$. Restoring $q,r$
+produces a minimum transversal of $Q$ hitting both cubic rows. Together
+with the triangle choices this saves the centre.
+
+If all rows lie in $Q$, their twelve points are distinct. For any such
+$q$, each of the nine points in the other three rows shares precisely
+one old edge with $q$, by the same exchange and degree calculation.
+The three edges through $q$ have only nine positions besides $q$.
+All their points are therefore among the twelve. The remaining four
+points of $Q$ would have to form a cubic simple four-graph on their
+own, although they support at most one distinct edge. Finally, if every
+row is on triangles, Lemma~\ref{finite} again yields a saved vertex or
+a separated seven-vertex configuration. These cases exhaust the rows
+of $s$, proving Theorem~\ref{main}.

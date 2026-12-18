@@ -1,0 +1,109 @@
+\section{Two-path covers at slopes three and four}
+\label{sec:small-slopes}
+
+At slopes $q=3,4$, nine designated words suffice to keep track of how paths
+in the two first-bit classes can be joined.  For a suffix length $m\leq3$,
+let $E_m=\{0,1\}^m$.  For $m\geq4$ put
+\[
+ E_m=\{u0^{m-3}:u\in\{0,1\}^3\}\cup\{0001\,0^{m-4}\}.
+\]
+Index these words in lexicographic order.  A \emph{signature} is a collection
+of one or two unordered pairs of indices.  A suffix language realizes the
+signature if it has vertex-disjoint paths with the indicated endpoints whose
+union contains every word exactly once.  A pair of equal indices denotes the
+one-vertex path.  The width-zero language realizes the single pair $(0,0)$.
+
+Suppose the children of a prefix have realized signatures.  Prefix the child
+paths with their defining bits.  Two endpoints, one on each side, can be
+joined if their suffix words coincide.  The joining edge flips just the
+prefix bit.  Reverse either path as necessary and concatenate them.  Repeat
+this operation on distinct current paths.  Keep every result with at most two
+paths and all endpoints in $E_m$.  An absent child contributes the empty
+cover.  Every join combines two disjoint paths.  The two first-bit classes
+partition the parent language, which proves both coverage and simplicity.  In particular, a singleton path can participate in one
+join on this cut.  Its unique counterpart on the opposite side then lies on
+the same new path.
+
+The \emph{profile} of a state is the set of signatures obtained by this
+recursion.  At $m\geq5$ the join rule on indices is independent of $m$.
+Indeed a child endpoint is a fixed four-bit word followed by $m-5$ zeros.
+Its prefixed word belongs to $E_m$ precisely when the corresponding five-bit
+word belongs to $E_5$.  Testing whether two child suffixes coincide also
+commutes with this common zero padding.  The local rule therefore depends
+only on the child profiles and $\min(m,5)$.
+
+We describe the finite test that bounds the number of different parent
+profiles needed.  Write $O(c,h)$ for an allowance of $c$ leading ones at
+remaining length $m=c+h$.  An allowance greater than $m$ has the language
+of $O(m,0)$.  Write $Z(a,d)$ for a prefix ending in $a\geq1$ zeros at
+remaining length $m=qa+d$, where $d\geq0$.  If $qa>m$, write $F(m)$.
+Before the first subsequent one, further zeros preserve this inequality.
+After that one the ensuing allowance is at least the remaining length.
+Consequently all the states denoted $F(m)$ have the same language.  At
+positive width the complete transition table is
+\[
+\begin{array}{c|c|c}
+ &0&1\\\hline
+ O(c,h)&\begin{cases}F(m-1)&m\le q\\ Z(1,m-q-1)&m>q\end{cases}
+     &O(c-1,h)\ \ (c>0)\\[4pt]
+ Z(a,d)&\begin{cases}F(m-1)&d<q+1\\ Z(a+1,d-q-1)&d\ge q+1\end{cases}
+     &O(qa-2,d+1)\\[4pt]
+ F(m)& F(m-1)&O(m-1,0).
+\end{array}
+\]
+The one-child of $O(0,h)$ is absent.  The transition to $O(qa-2,d+1)$
+accounts for the one just read and the strict inequality on the completed
+run.
+
+For integers $T,P>0$ define
+\[
+ r_T(v)=\begin{cases}v&v<T,\\T+((v-T)\bmod P)&v\ge T.\end{cases}
+\]
+The type of a state consists of its letter and each of its parameters
+replaced by $r_T(v)$.  The following finite computations used only the
+transition table and the path joins above.  In the columns headed
+``types'' and ``profiles'' we count distinct types and distinct sets of
+signatures respectively.
+\[
+\begin{array}{c|rrrrr}
+ q&T&P&M&\text{types}&\text{profiles}\\\hline
+ 3&10&10&96&800&93\\
+ 4&24&6&175&1800&115
+\end{array}
+\]
+For each row, start with the width-zero signature and visit every concrete
+state up to width $M$ in increasing order of width.  Store the profile at the
+first visit to a type, then check equality at every later visit.  Finally,
+for $0\le c<T+P$, check that the profile of $O(c,0)$ contains a one-path
+signature. An independent implementation reproduces the counts and checks
+the root assertion by direct endpoint concatenation.
+
+Here is why the finite calculation covers arbitrary widths.  Put
+$B=T+q+2$, $L=B+P-1$, and $M=(q+1)L$.  Given a state, replace each of its
+parameters $v$ by $r_B(v)$.  Its type is preserved and its new width is at
+most $M$.  The transition table has the same available children, with the
+same types, before and after this replacement.  For the subtraction tests,
+a changed parameter is still at least $B$; subtracting at most $q+1$ leaves
+it above $T$.  The expressions $qa-2$, $c+h-q-1$ and the increments in
+the table also agree modulo $P$, and are at least $T$ whenever one of their
+arguments changes.  Widths below five are fixed, and any width changed by
+the replacement stays above five.  Thus the same local join rule applies.
+
+For the proof it suffices to keep a subset of the signatures for each
+type. Choose one single-path signature in each unrestricted type.
+Whenever a retained signature at a representative is required, retain
+the two child signatures in one successful derivation, for each possible
+child-type pair of that parent. Continue until the sets stop changing.
+Across both slopes the resulting certificate uses 372 distinct triples
+of parent and child profiles. Its 6,730 witnesses share 962 different
+endpoint-joining instructions. At an absent child use the empty cover.
+For every representative of positive width the verifier checks the triple
+and the instructions for every retained parent signature. The width-zero
+types use the singleton empty word.
+
+Now induct on the actual width. The induction hypothesis supplies paths
+realizing the retained child signatures at the actual state. Apply the
+instructions certified at its representative. The preceding parameter
+reduction ensures that the child types and endpoint joins agree, so the
+result realizes the required parent signature. In particular the
+unrestricted state $O(n,0)$ has a spanning path at every width $n$.

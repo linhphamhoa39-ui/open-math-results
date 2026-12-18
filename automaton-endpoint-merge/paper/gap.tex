@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The distinguished-state compression gap in Zhang's path automata}
+\author{}\date{}
+\begin{document}\maketitle
+Let $P(j+2k,t,j)$ be the path automaton of Zhang~\cite[Definition~2.1]{Z}. Its upper states $U_1,\ldots,U_\ell$, $\ell=j+2k$, are indexed from a junction $J$, as are its lower states $V_1,\ldots,V_{t-1}$. We write $U_0=V_0=J$. On both arms $a$ decreases odd depth and increases even depth, while $b$ does the reverse. A step past the far endpoint fixes it. At the junction $Ja=V_1$, $Jb=U_{2k}$ and the other exceptional transition is $V_1a=U_{2k-1}$. The quantity $\tau(U_\ell)$ is the least length of a word mapping $U_\ell$ and some other initial state to the same state.
+\begin{theorem}
+Suppose $j,k\ge2$, $2k\le t$ and $2(t-k)\le j$, exactly the domain of~\cite[Supplement, Question K.4]{Z}. Put $i=t-k$ and $B=\ell+4k-1$. Then
+\[
+ \tau(U_\ell)=
+ \begin{cases}
+ B,& j<4i,\\
+ B+1,&j\ge4i,\ t=2k,\\
+ B+2,&j\ge4i,\ t>2k .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Consider unordered pairs of distinct states. A reverse step under a letter replaces each state by a preimage of it under that letter. Count the final collision letter as the first unit of elapsed length. The two starting collision pairs are $\{U_{2k-1},J\}$ and $\{U_{2k-2},V_1\}$. A reverse route to a pair containing $U_\ell$ is equivalent to a word merging this pair.
+
+We recall the entrance and exit statements proved for the pair family $F$ of~\cite[Theorem 6.7]{Z}. It contains the collision pairs and avoids $U_\ell$. Its internal labels increase by at most one per reverse step. The only possible first exits are
+\[
+ E=\{U_{2i+1},V_1\},\qquad H=\{U_{2i},J\}.
+\]
+The elapsed length on exit is at least $2t+2k$ at $E$ and at least $2t+2k+[t>2k]$ at $H$. Indeed the source of the $E$ exit is $D_{2k-1}$ with label $2t+2k-1$ (branch E5 in the source). For $H$, the sources are $D_{2k-1}$ if $t=2k$ (E3) and $D_{2k}$ if $t>2k$ (E6). This counts the transition at the exit.
+
+These entrance times are attained. From the first collision pair take an inverse $a$-step to $T_2=\{U_1,V_1\}$. Advance along $T_d$ for $2\le d\le2t$: its upper member is $U_{d-1}$ and its other member is $V_{d-1}$ for $d\le t$, $V_{2t-d}$ afterwards. These steps are the alternating moves that increase the first upper index. From $T_{2t}=D_0$ continue along $D_v=\{U_{2t-1-v},U_v\}$, $0\le v<t$, increasing $v$. Every advance uses the common incoming letter for the two required directions. Branch E5 is an inverse $a$, whereas E3 and E6 are inverse $b$ moves. Thus the states and counts above are realized by actual words.
+
+Signed depth is the upper index, zero at $J$, and minus depth on the lower arm. Each reverse move increases signed depth by at most one. From $H$ both coordinates can increase by one at each step until the first reaches $U_\ell$: first use inverse $a$ ($J$ has preimage $U_1$), then alternate. Hence the least further length from $H$ is $\ell-2i$.
+
+From $E$ the first member requires at least $D=\ell-2i-1$ more moves. The other member would require at least $\ell+1$. The unique letters increasing the first index at every step start with inverse $b$ and alternate. Under that sequence $V_1$ climbs the lower arm, uses the endpoint loop once, and descends to $J$ after $2t-2$ steps. More precisely its depth after $d$ such steps is $1+d$ if $0\le d\le t-2$, and $2t-2-d$ if $t-1\le d\le2t-2$. The next letter is inverse $b$, and $J$ has no $b$-preimage. Thus $D$ steps suffice exactly when $D\le2t-2$, equivalently $j<4i$. This gives the first case.
+
+For $j\ge4i$ append the following closed portion to the source certificate. At time $2t+2k+d$ include the pair just described, with upper index $2i+1+d$ and the stated lower depth, for $0\le d\le2t-2$. Its upper index remains strictly below $\ell$ because $j\ge4i$; both upper collision images $U_{2k-1},U_{2k}$ have smaller index than its starting point. As a result every reverse step at an interior pair advances or retreats one position along this sequence: the upper coordinate has its two ordinary preimages, and on the lower arm each available preimage is unique under its letter. At the end only retreat is possible. From its start the other, retreating, letter is inverse $a$ and takes the pair to $H$. This additional exit has elapsed length at least $2t+2k+1$. Even if an internal pair has more than one description, a reverse path may carry its latest description as a label; every admissible successor is covered at label at most one higher or leaves at $H$ with the stated budget. No pair described before this exit contains $U_\ell$. The only way to reach the distinguished state is now through $H$. Its earliest entrance plus $\ell-2i$ gives $B+1$ or $B+2$, as claimed.
+\end{proof}
+
+\paragraph{Certificate in signed coordinates.}
+For direct verification the complete certificate is listed below. An ordered representative $(x,y)$ and its transpose describe the same pair. Positive coordinates are upper states, negative coordinates are lower states, and zero is the junction. The time includes the final collision letter. The first seven rows encode Zhang's original corridors.
+\[
+\begin{array}{c|c|c}
+(x,y) & \text{index range} & \text{elapsed lower bound}\\\hline
+(2k-1-v,v)&0\le v<k&v+1\\
+(2k-1-v,-v)&1\le v\le2k-2&v\\
+(v,-v)&1\le v<t&v+1\\
+(v,v+1-2t)&t\le v<2t&v+1\\
+(2t-1-v,v)&0\le v<t&2t+v\\
+(-v,1-2k+v)&1\le v<k&2k+v\\
+(0,1-2k)& &2k+2\\\hline
+(2i+1+v,-1-v)&0\le v\le t-2&2t+2k+v\\
+(2i+1+v,v-(2t-2))&t-1\le v\le2t-2&2t+2k+v
+\end{array}
+\]
+Include the final two rows only if $j\ge4i$. Let $T$ denote the proposed threshold. At elapsed length $d$, a pair is certified if it lies in a listed row whose lower bound is at most $d$, or if $d+\ell-\max(x,y)\ge T$. Starting collision pairs are certified at length one. For each row, letter, and allowed pair of its preimages, the resulting pair is certified at $d+1$. For a pair already satisfying the distance inequality, this follows since signed depth increases by at most one per reverse step. All rows exclude the upper endpoint, so certification at a pair containing it implies $d\ge T$. The accompanying Lean proof verifies every transition of this table with unbounded integer parameters, constructs a word attaining the value in each case, and proves equality for the minimum taken over physical words and initial partners.
+\begin{thebibliography}{1}
+\bibitem{Z} E. Zhang, \emph{Path automata: compression thresholds, a $\lfloor4n/3\rfloor$ construction for every $n$, and exact reset thresholds}, \href{https://doi.org/10.5281/zenodo.22700387}{Zenodo v4} (11 September 2026), main §§5--6 and Supplement Question K.4.
+\end{thebibliography}
+\end{document}

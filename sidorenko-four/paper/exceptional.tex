@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathcal T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\papertitle}{Sidorenko's exceptional four-uniform Tur\'an numbers}
+\hypersetup{pdftitle={\papertitle}}
+\begin{document}
+\begin{center}\LARGE\papertitle\end{center}
+\begin{abstract}
+We determine the minimum number of four-subsets of a $(7m+3)$-set
+needed for every $(4m+3)$-subset to contain one of them.
+It is $7m+3$, for every positive integer $m$, as predicted by Sidorenko.
+Deleting a maximum set of degree-four vertices with pairwise disjoint
+stars leaves a hypergraph at or just below equality in a transversal
+bound. In one case a single nine-vertex component controls the
+extension of the transversal. In the other, exchanging a centre with
+an adjacent vertex forces entire six-vertex components to change degree
+together. In both cases an obstructing star separates off a smaller
+copy of the same extremal problem.
+\end{abstract}
+
+\section{The exceptional parameters}
+Write $T(n,k,4)$ for the minimum size of a family of four-subsets of an
+$n$-set such that every $k$-subset contains a member. A transversal of
+a hypergraph meets every edge. Write $v,e,\tau$ for the number of
+vertices, number of edges and minimum transversal size, respectively.
+Complementation gives $\alpha+\tau=v$, where $\alpha$ is the maximum
+size of a set containing no edge. Sidorenko determined the exact
+value of $T(n,\alpha+1,4)$ for $3/2\le n/\alpha\le 7/4$, except on the
+line $n=7\alpha/4-1/2$. His general bounds differ by one on this line.
+Sidorenko records equality at $m=1,2$ and predicts the same value for
+every $m$ after Proposition~8.1 of \cite{S}. The new cases start at $m=3$.
+\begin{theorem}\label{main}
+For every integer $m\ge1$, one has $T(7m+3,4m+3,4)=7m+3$.
+\end{theorem}
+For the upper bound take two disjoint complete four-graphs on five
+vertices and $m-1$ disjoint copies of the seven complements of lines
+in a Fano plane. The five-point blocks have independence number three.
+In the Fano complement every five-set contains an edge, since the
+complementary pair belongs to a line. A four-set which is not an edge
+is independent. Thus each seven-point block contributes independence
+number four, and the union has $7m+3$ vertices, $7m+3$ edges and
+independence number $4m+2$.
+
+It remains to show that any $7m+2$ four-edges on $7m+3$ points have
+a transversal of size at most $3m$. Fewer edges can always be extended
+to such a family. Suppose the assertion fails, with $m$ as small as
+possible, and let $H$ be a counterexample. In particular
+$\tau(H)\ge3m+1$. We keep isolated vertices in all vertex counts unless
+they are explicitly removed. Degrees always count incident edges.
+
+\section{Removing stars}
+Let $D$ denote the four-graph on six vertices partitioned into three
+pairs, with the unions of any two pairs as its three edges. A minimum
+transversal of $D$ consists of two vertices from different pairs.
+We shall use two classical bounds on any four-graph $G$:
+\[
+ 6\tau(G)\le v(G)+2e(G),\qquad
+ 12\tau(G)\le3v(G)+2e(G)\quad(\Delta(G)\le3).
+\]
+Equality in the first bound means that $G$ is a disjoint union of
+single four-edges and copies of $D$ \cite{CM,HL}. The second bound is
+due to Henning and Yeo \cite{HY}. We also need the following consequence
+of their mixed-edge theorem.
+
+\begin{lemma}\label{mixed}
+Let $G$ be a four-graph of maximum degree at most three.
+If $G$ has a degree-one vertex, then $24\tau(G)\le6v(G)+4e(G)-4$.
+If $12\tau(G)=3v(G)+2e(G)$, every degree-two vertex lies in a component
+isomorphic to $D$.
+\end{lemma}
+\begin{proof}
+Theorem~3 of Henning and Yeo~\cite{HY} gives
+\[
+ 24\tau(J)\le6v(J)+4e_4+6e_3+10e_2+2b+b_1
+\]
+for ranks two through four and maximum degree three.
+Here $b$ counts components in their recursively defined family
+$\B$, and $b_1$ is the maximum number of vertex-disjoint
+$\B$-subgraphs each met by precisely one further edge. For
+$P=2e_2+e_3$, the initial member of $\B$ has $P=2$.
+The two unary constructions increase $P$ by two and one respectively.
+The binary construction, joining two members having a two-edge each,
+gives $P=P_1+P_2-2$. Hence $P\ge2$. The only members with $P=2$ are
+the single two-edge and its binary join with itself. The join has no
+two-edge, so cannot enter another binary join at $P=2$.
+Its edges are $xab,xcd,abcd$ on five points.
+
+Remove a vertex $u$ from its incident edges, retaining the shortened
+edges. Every transversal of the result is a transversal of $G$. At
+degree one this gives one three-edge, no two-edges and thus zero
+correction; the numerical weight decreases by four.
+At degree two it gives two distinct three-edges, no two-edges and a
+decrease by two. Equality for $G$ requires $2b+b_1\ge2$. Any
+$\B$-subgraph must use both three-edges, so at most one can occur
+in a vertex-disjoint collection. There must be a $\B$-component.
+It is the binary join described above. Restoring $u$ to both
+three-edges gives an isolated copy of $D$.
+\end{proof}
+
+Greedily select vertices of current degree at least four, removing each
+selected vertex and all its incident edges, until the remainder is
+subcubic. Let $c$ be the number selected and $4c+t$ the number of removed
+edges. Discard $i$ isolated vertices from the remainder, obtaining a
+four-graph $R$ with $v=7m+3-c-i$, $e=7m+2-4c-t$ and
+$\tau(R)\ge3m+1-c$. The two bounds imply
+\[
+ 3c+2t+i\le3m+1,\qquad c\ge m-1+2t+3i.
+\]
+It follows that $t=i=0$ and $c\in\{m-1,m\}$.
+Any initial vertex of degree at least five could have been selected
+first, so $\Delta(H)\le4$. The selected stars are therefore disjoint
+as sets of edges. Conversely any maximal set of degree-four vertices
+with pairwise disjoint stars can be obtained in this way. A degree-one
+vertex of $R$ would improve the second inequality by two by
+Lemma~\ref{mixed}, an impossibility. All residual degrees are two or
+three. Since $4e(R)-2v(R)=14(m-c)+2$, the number of degree-three
+vertices is two for $c=m$ and sixteen for $c=m-1$.
+
+Choose a packing $C$ of \emph{maximum} cardinality. The four edges of
+a centre consist of that centre and four triples on the residual
+vertices. Call these triples the rows of the centre. If a minimum
+transversal of $R$ meets all four rows, we can omit the centre when
+restoring $C$. In each case below we show $\tau(R)=3m+1-c$, so saving
+one centre contradicts the choice of $H$.
+
+A further observation will be used twice. If all twelve positions of
+the rows of a centre lie in one component $D$ of $R$, the degree bound
+implies that each of its six vertices occurs twice. The seven vertices support seven four-edges, using all $28$
+available incidences. No outside edge meets them. The first transversal
+bound gives a transversal of size at most $\lfloor(7+2\cdot7)/6\rfloor=3$
+for this component. For $m>1$ the remainder contradicts
+minimality of $m$. For $m=1$ it would have two four-edges on three
+vertices. Thus this configuration is excluded.
+
+\input{branches}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{S} A. Sidorenko, On Tur\'an numbers of the complete 4-graphs,
+\emph{Discrete Math.} \textbf{344} (2021), 112544.
+\href{https://doi.org/10.1016/j.disc.2021.112544}{doi:10.1016/j.disc.2021.112544}.
+\bibitem{CM} V. Chv\'atal and C. McDiarmid, Small transversals in
+hypergraphs, \emph{Combinatorica} \textbf{12} (1992), 19--26.
+\bibitem{HL} M. A. Henning and C. L\"owenstein, A characterization
+of hypergraphs that achieve equality in the Chv\'atal--McDiarmid
+theorem, \emph{Discrete Math.} \textbf{323} (2014), 69--75.
+\href{https://doi.org/10.1016/j.disc.2014.01.014}{doi:10.1016/j.disc.2014.01.014}.
+\bibitem{HY} M. A. Henning and A. Yeo, Transversals in 4-uniform
+hypergraphs, \emph{Electron. J. Combin.} \textbf{23} (2016), P3.50.
+\href{https://doi.org/10.37236/5304}{doi:10.37236/5304}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,89 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Lset}{\mathcal L}
+\title{A counterexample to a conjecture on two-generator Ulam sets}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bade, Cui, Labelle and Li proposed a description of the even-first-coefficient elements of an Ulam set whose two generators have relation lattice $\langle(-n,n)\rangle$, with $n=2^e+2$. We show that the proposed description is inconsistent for every $e\ge3$. Four entries forced by the description give two different representations of a fifth entry. When $n=10$, an explicit counterexample is $116v_1+v_2$.
+\end{abstract}
+
+\section*{The proposed characterization}
+In an abelian Ulam set $\U$ the generators are members. Each subsequent member must have a unique representation as a sum of two distinct earlier members, with the order of the summands immaterial. For generators $v_1,v_2$ with relation lattice $\langle(-n,n)\rangle$, write
+\[
+ xv_1+yv_2=(d,s),\qquad d=x+y,\quad s=x\bmod n .
+\]
+These coordinates distinguish the lattice classes. Addition adds degrees and adds residues modulo $n$. The generators are $(1,1)$ and $(1,0)$. Degree is a valid size function since every nonempty sum has positive degree and each degree contains finitely many classes. Thus membership at degree $d>1$ is determined by the unordered pairs of distinct members at smaller degrees whose sum is the given point~\cite[\S1.2]{bade}.
+
+Fix $e\ge3$. Put $h=2^e$, $n=h+2$, and $P=(n-1)n$. Define $\Lset$ to contain the coefficients $c=pP+qn+r$ with $p\ge0$, $0\le q<n-1$ and $0\le r<n$ even, satisfying one of the following conditions.
+\begin{enumerate}
+\item $q=r=0$.
+\item $p=0$, $q=1$, $r=0$.
+\item With $t=h+1-r$, both $q,t<h$, and at least one of
+\[
+ \begin{gathered}
+ p=0\ \text{ and }\ \binom{q+t}{t}\ \text{is odd},\qquad
+ p>0\ \text{ and }\ q+t=h-1,\\
+ p>0,\quad q+t=h-3,\quad p\equiv1\pmod4
+ \end{gathered}
+\]
+holds.
+\end{enumerate}
+Immediately after Theorem~10, Bade et al. conjectured that an element with even first coefficient belongs to $\U$ if and only if it equals $A(c)=cv_1+v_2$ for some $c\in\Lset$~\cite[\S4.1, p.~28]{bade}. Write $B(c)=v_1+cv_2$. Exchanging the generators preserves the relation lattice, the initial set and unordered representations. It therefore preserves membership, by induction on degree.
+
+\begin{theorem}\label{th:uniform}
+For every $e\ge3$, the proposed characterization fails.
+\end{theorem}
+\begin{proof}
+Assume the characterization holds at a fixed $e$. Since $n$ is even, the parities of both coefficients are well defined on lattice classes. Each $c\in\Lset$ is even. The members of parity (even, odd) must therefore be precisely the $A(c)$, and those of parity (odd, even) precisely the $B(c)$, with $c\in\Lset$. No member has both coefficients even.
+
+An element whose coefficients are both odd must consequently be represented, if at all, as $A(s)+B(u)$. The two parity types distinguish the summands, so this notation counts each unordered representation once. In degree and residue coordinates the sum is
+\[
+ A(s)+B(u)=(s+u+2,\ s+1\bmod n).
+\]
+For a target $(D,5)$ with even $D$, we thus need $s\equiv4\pmod n$ and $s+u=D-2$. Both targets used below have $D\equiv6\pmod n$, so $u\equiv0\pmod n$.
+
+For $u\le P+n+4$ the only multiples of $n$ in $\Lset$ are $0,n,P$. Indeed $r=0$ gives $t=h+1$, ruling out condition~3, and $P+n+4<2P$. For coefficients with $r=4$, the four tests we need are
+\[
+\begin{array}{c|cccc}
+s & n+4 & 2n+4 & P+4 & P+n+4\\ \hline
+s\in\Lset & \text{no} & \text{yes} & \text{yes} & \text{no}.
+\end{array}
+\]
+Here $t=h-3$. In the first two columns the binomial coefficients are $h-2$ and $\binom{h-1}{2}$, respectively. The latter is odd since $h\equiv0\pmod4$. In the last two columns $p=1$ and $q=0,1$, respectively, so only $q=0$ gives one of the allowed sums $q+t$.
+
+Now take $D=2n+6$. Only $u=0,n$ can occur, and the table leaves just $(s,u)=(2n+4,0)$. Next take $D=P+n+6$. The choices $u=0,n,P$ give $s=P+n+4,P+4,n+4$, so only $(s,u)=(P+4,n)$ survives. Both targets have degree greater than one and exactly one representation, forcing
+\[
+ (2n+6,5),\ (P+n+6,5)\in\U.
+\]
+The listed coefficients $n$ and $P$ also give $B(n)=(n+1,1)$ and $B(P)=(P+1,1)$. It follows that the point $(P+2n+7,6)$ has the two representations
+\[
+ (n+1,1)+(P+n+6,5),\qquad (P+1,1)+(2n+6,5).
+\]
+Each pair has distinct summands. The two pairs differ since their residue-one summands have different degrees. Yet the target is $A(P+2n+6)$, and this coefficient is listed because $p=1$, $q=2$, $r=6$ give $t=h-5$ and $q+t=h-3$. This contradicts uniqueness.
+\end{proof}
+
+\section*{An explicit false positive}
+The contradiction above forces some membership decision to fail at each exponent. For $e=3$ we can identify a particular false positive by evaluating the defining recursion through degree $106$. Here $n=10$ and $P=90$. The listed target $116v_1+v_2=(117,6)$ has the two decompositions
+\[
+ (11,1)+(106,5),\qquad (91,1)+(26,5).
+\]
+To verify the four memberships directly, let $R_d$ be the set of admitted residues at degree $d$, starting with $R_0=\varnothing$ and $R_1=\{0,1\}$. At each $d\ge2$ form a list of residues $(i+j)\bmod10$ by taking $i\in R_a$, $j\in R_{d-a}$, $1\le a\le d/2$. If $2a=d$, include just the choices $i<j$. Retain precisely the residues occurring once in the list to obtain $R_d$. This enumerates each unordered pair of distinct summands exactly once. The four relevant rows are
+\[
+\begin{array}{c|cccc}
+ d & 11 & 26 & 91 & 106\\ \hline
+ R_d & \{0,1\} & \{1,5\} & \{0,1\} & \{1,5\} .
+\end{array}
+\]
+The accompanying Lean formalization checks the recurrence and the four memberships from the initial rows. The conjecture on p.~28 also discusses possible regularity of the Ulam sets themselves. Their eventual structure remains a separate question.
+
+\begin{thebibliography}{9}
+\bibitem{bade} T. Bade, K. Cui, A. Labelle and D. Li, Ulam sets in new settings, \emph{Integers} \textbf{20} (2020), A102, 40 pp. \href{https://math.colgate.edu/~integers/u102/u102.pdf}{Journal article}. \href{https://arxiv.org/abs/2008.02762}{arXiv:2008.02762}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{One-bit Gray codes for Fibonacci $q$-decreasing words\\at every positive integer slope}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A binary word is $q$-decreasing if a run of $a$ zeros followed by a
+run of $b$ ones satisfies $b<qa$. We prove that the induced subgraph
+of the hypercube on the $q$-decreasing words has a Hamilton path in
+every dimension, for every positive integer $q$. This resolves
+Conjecture~1 of Baril, Kirgizov and Vajnovszki. For all $q\ge5$ a single
+induction reserves at most sixteen words in each suffix language. Two
+designated words of this set serve as endpoints for a path through its
+complement. Their choice depends on the current run and the difference
+between the two parity classes. For slopes three and four we join
+two-path covers through nine designated endpoints. All finite path
+certificates and the induction on unrestricted lengths are verified in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+Let $W_{q,n}$ be the set of binary words of length $n$ in which every
+maximal run of $a\ge1$ zeros immediately followed by a maximal run of
+$b\ge1$ ones satisfies $b<qa$. Initial ones are unrestricted, as are
+terminal zeros. A one-bit Gray code lists the words of $W_{q,n}$ once
+each, with consecutive entries differing at exactly one position.
+\begin{theorem}\label{main}
+For every integer $q\ge1$ and every $n\ge0$, the set $W_{q,n}$ admits
+a one-bit Gray code.
+\end{theorem}
+For example, $W_{2,3}$ has the order $001,000,010,110,111,101,100$.
+At width zero the order consists of the empty word.
+Baril, Kirgizov and Vajnovszki established Theorem~\ref{main} for
+$q=1$ and $n\ge1$ and conjectured the all-integer statement
+\cite[Theorem~4 and Conjecture~1]{BKV}. Their bijection with words
+avoiding $1^{q+1}$ determines the cardinality of $W_{q,n}$, but a
+Gray ordering must respect adjacency on the original binary words.
+Wong, Liu, Lam and Im constructed cyclic codes allowing up to two
+changes for all positive real slopes \cite{Wong}. The integer hypothesis
+matters for the one-change question. For $q=2/3$ and $n=5$, the two
+weight-parity classes differ in size by two \cite{Wong}, whereas a
+one-bit path alternates parity.
+
+We use suffix languages to isolate the difficulty of passing between
+first-bit classes. Write $O_c$ for a state with an allowance of $c\ge0$
+further initial ones, and $Z_a$ for a state reached after $a\ge1$
+consecutive zeros. Denote the words readable from $s$ at width $n$
+by $L_s(n)$. Every state accepts the empty suffix. Reading a zero
+takes $O_c$ to $Z_1$ and $Z_a$ to $Z_{a+1}$. A one takes $O_c$ to
+$O_{c-1}$ when $c>0$, and $Z_a$ to $O_{qa-2}$ when $qa\ge2$.
+These bounds count the one just read. The transitions enforce the
+inequality on each run and impose no condition on subsequent terminal
+zeros. In particular $W_{q,n}=L_{O_n}(n)$.
+
+Two paths in different first-bit classes can be joined across their
+cut if they end at copies of the same suffix. For $q\ge5$ we enforce
+this compatibility through a small set of words padded with zeros.
+Section~\ref{sec:buffer} proves that every remaining word fits in a
+single path with controlled ends. Section~\ref{sec:small-slopes} treats
+$q=3,4$ by retaining the endpoints of up to two paths at each cut.
+Appendix~\ref{app:two} gives a two-bit recursion for $q=2$.
+
+\input{buffer}
+\input{small-slopes}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $q\ge5$ use Proposition~\ref{large}; for $q=3,4$ use the one-path
+signature of $O(n,0)$ in Section~\ref{sec:small-slopes}.
+Appendix~\ref{app:two} supplies the ordering for $q=2$.
+At $q=1$, use Theorem~4 of \cite{BKV} for $n\ge1$ and the empty-word order for $n=0$.
+\end{proof}
+
+\paragraph{Formal verification.}
+The declaration \texttt{QUniform.bkv\_conjecture\_one} quantifies over
+$q,n$ and gives a list without repetition, an equivalence between membership
+and the maximal-run condition at length $n$, and Hamming distance one
+between consecutive entries. The proof includes the slope-one case.
+The source contains the concrete finite witnesses used below and their
+checkers. Each witness is verified by kernel reduction. The independent
+reproduction programs generate and test paths directly on binary strings.
+
+\appendix
+\input{slope-two}
+
+\begin{thebibliography}{9}
+\bibitem{BKV} J.-L. Baril, S. Kirgizov and V. Vajnovszki,
+Gray codes for Fibonacci $q$-decreasing words,
+\emph{Theoretical Computer Science} \textbf{927} (2022), 120--132.
+\href{https://doi.org/10.1016/j.tcs.2022.06.003}{doi:10.1016/j.tcs.2022.06.003}.
+\bibitem{Wong} D. Wong, B. Liu, C.-T. Lam and M. Im,
+Generating cyclic 2-Gray codes for Fibonacci $q$-decreasing words,
+\emph{WALCOM 2024}, LNCS \textbf{14549}, 91--102.
+\href{https://doi.org/10.1007/978-981-97-0566-5_8}{doi:10.1007/978-981-97-0566-5\_8}.
+\end{thebibliography}
+\end{document}

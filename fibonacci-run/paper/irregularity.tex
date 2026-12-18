@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\emergencystretch=1em
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{The irregularity polynomial of the Fibonacci-run graph}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the ordinary generating function for the irregularity
+polynomial of the Fibonacci-run graphs, answering Question~10.3 of
+E\u{g}ecio\u{g}lu and Ir\v{s}i\v{c}. On every edge, erasing the marked
+one increases the vertex degree by zero, one, two or three. A finite
+classification by the neighboring runs yields rational generating functions
+for all four counts.
+\end{abstract}
+In the graph $R_n$, the vertices are binary strings $w$ of length $n$ for
+which, in the padded word $w00$, every maximal run of ones is immediately
+followed by a longer run of zeros. Adjacency is Hamming distance one.
+The irregularity polynomial defined by E\u{g}ecio\u{g}lu,
+Sayg{\i} and Sayg{\i}~\cite{ess} is
+$I_n(z)=\sum_{uv\in E(R_n)}z^{|\deg(u)-\deg(v)|}$.
+We use their polynomial for the family asked about in~\cite[Question 10.3]{ei}.
+Put $D=1-t-t^2$ and $I_0=0$.
+\section{Formula}
+
+Set $P_j(t)=\sum_{n\ge0}[y^j]I_n(1+y)t^n$. Only four $P_j$ are nonzero.
+
+\[
+\begin{aligned}
+P_0&=\frac{t(1-t^4)}{D^2},\\
+P_1&=\frac{2t^2(1+2t^3-t^4)}{D^2},\\
+P_2&=\frac{t^3(1+5t^3-3t^4-7t^5+9t^6+2t^7-5t^8)}{(1-t^2)D^2},\\
+P_3&=\frac{t^6(1+t-2t^2+3t^4-2t^6+t^7)}{(1-t^2)D^2}.
+\end{aligned}
+\]
+
+Then $\sum I_n(z)t^n=P_0+(z-1)P_1+(z-1)^2P_2+(z-1)^3P_3$. In particular $P_1$ counts the scalar irregularity. If $e_n=[t^n]t/D^2$ denotes the number of Fibonacci-cube edges, extended by zero at negative indices, the scalar irregularity equals $2e_{n-1}+4e_{n-4}-2e_{n-5}$.
+
+\section{Oriented edges}
+
+A padded word has a unique expression
+\[
+0^{e_0}\prod_{i=1}^{s}1^{a_i}0^{a_i+1+e_i},\qquad a_i\ge1,\quad e_i\ge0.
+\]
+For nonnegative $e$ let $b(e)=[e>0]$, $h(e)=(e-1)_+$, $h_0(e)=(e-2)_+$. The vertex degree equals
+\[
+h_0(e_0)+\sum_{i=1}^s\bigl(\min(2,a_i)+h(e_i)+b(e_{i-1})b(e_i)\bigr).
+\tag{1}
+\]
+
+Erasing a one can remove either endpoint of its run, counted once at a singleton. For the upward moves within a trailing gap, splitting off a new singleton strictly inside the gap contributes $(e_i-2)_+$ positions, and extending the run at its right endpoint contributes $[e_i\ge2]$. Together these give $h(e_i)$. In the initial zero run the number of new isolated ones is $h_0(e_0)$. A one-run may extend into the zero on its left exactly when both adjoining slacks are positive, giving the product in (1). The two padded terminal bits are fixed, and these rules exclude flipping either of them. A zero-only padded word has degree $(e_0-2)_+$.
+
+Orient each edge from the endpoint with its marked one to the endpoint obtained by erasing it. For the marked run write $a=a_i$, $e=e_i$, $p=e_{i-1}$. When the marked run is the first, set $L=0$ and $U(p)=h_0(p)$. Otherwise, let $L=b(e_{i-2})$ and $U(p)=h(p)+L b(p)$. Write $R=b(e_{i+1})$, using zero when the marked run is last. The relevant terms in the source degree are exactly
+\[
+J(p,e)+\min(a,2),\qquad
+J(p,e)=U(p)+h(e)+b(p)b(e)+b(e)R .
+\tag{2}
+\]
+For $a=1$, erasing the entire run merges its slack into the preceding gap and adds three zeros there. The corresponding terms of the target degree are $U(p+3+e)+R$. For $a\ge2$, erasing its first or last one changes the relevant terms respectively to
+\[
+J(p+1,e+1)+\min(a-1,2),\qquad
+J(p,e+2)+\min(a-1,2).
+\tag{3}
+\]
+All omitted terms of (1) agree for the two endpoints. There is also a short sign and degree bound. Write $b=b(p)$, $c=b(e)$, $k=[a=2]$, and $d=U(p+1)-U(p)$. The value of $d$ is $[p\ge2]$ in the initial gap and $b+(1-b)L$ otherwise. In the order last, first, singleton at the start, and singleton at an internal run, respectively, the changes are
+\[
+\begin{aligned}
+&1+c-k+(1-c)(b+R),\\
+&d+1-k+c(1-b)+(1-c)R,\\
+&\min(p,2)+(1-b)c+(1-c)R,\\
+&1+b+(1-b)(L+c)+(1-c)R .
+\end{aligned}
+\]
+For each row, fixing $c$ to 0 or 1 gives a value between zero and three.
+
+\section{Weights of the local configurations}
+
+The degree change stabilizes when either $p$ or $e$ reaches 2. This follows because $h,h_0$ are affine from 2 onward, and in the differences their linear terms cancel. We can use $p,e\in\{0,1,2\}$, with 2 representing every slack at least two. Similarly $a\in\{1,2,3\}$ with the final class representing lengths at least three.
+
+The slack weights are $S_0=1,S_1=t,S_2=t^2/(1-t)$. A positive or zero neighboring slack used only through its indicator has weight $T_0=1,T_1=t/(1-t)$. A run without its excess zeros has weight $A=t^3/(1-t^2)$, and a sequence of complete run-plus-excess blocks has weight $C=(1-A/(1-t))^{-1}$. The marked core weights are $M_1=t^3,M_2=t^5,M_3=t^7/(1-t^2)$.
+
+If the marked run is first, the left context besides its recorded initial slack $p$ is empty. Its weight is one, with $L=0$. Otherwise the context weight is $A C T_L$. To see the latter, take all runs before the marked run's predecessor together with the initial zeros, but omit their final slack; appending that final slack contributes $T_L$. For a prefix with $k$ runs, the remaining $k$ independent slacks contribute $(1-t)^{-k}$ and the $k$ cores contribute $A^k$, giving $C$ on summation. The immediate predecessor then contributes the additional core factor $A$. Write the appropriate left factor as $V$.
+
+For the right side there is either no following run, possible only if $R=0$, or the immediately following core with slack indicator $R$ and any later sequence of complete blocks. Its weight is $[R=0]+A T_R C$. Thus each labeled local configuration has weight
+\[
+Q=t^{-2} S_p S_e M_a V\bigl([R=0]+A T_R C\bigr).
+\tag{4}
+\]
+The factor $t^{-2}$ removes the two padding bits. For each available mark multiply $Q$ by $z^\delta$, using the target minus source degree from (2)–(3), and sum. Each edge has a unique upper endpoint and changed bit, and each such mark contributes exactly once.
+
+To check the finite arithmetic explicitly, take $N=(1-t)^2(1-t^2)D^2$ as a common denominator. In (4) replace the slack factors by numerators $(1-t,t(1-t),t^2)$, the marked cores including $t^{-2}$ by $(t(1-t^2),t^3(1-t^2),t^5)$, the left factors by $D$ in the first-run case or $(t^3(1-t),t^4)$ according to $L$ in the other cases, and the right factors by $(D+t^3(1-t),t^4)$. Divide the product by $N$. Evaluation of (2)–(3) on these finite cases gives $0\le\delta\le3$. Summing this product times $\binom{\delta}{j}$ yields the four displayed $P_j$; the accompanying symbolic verification reproduces the polynomial identities by direct integer polynomial arithmetic and checks the output separately on literal graphs through dimension 18. 
+
+For a scalar cross-check, the nonnegative oriented difference gives
+\[
+\operatorname{irr}(R_n)=\sum_{v\in R_n}\deg(v)(\deg_{\uparrow}v-\deg_{\downarrow}v)
+=\sum_{v\in R_n}\bigl((\deg_{\uparrow}v)^2-(\deg_{\downarrow}v)^2\bigr).
+\]
+
+Applying $(u\,\partial_u)^2$ to the difference of the up- and down-degree marginals of Part II~\cite[Theorem 5.1]{ei}, and setting $u=1$ gives exactly $P_1$. Mollard~\cite{mollard} previously identified the typo in the earlier displayed up-degree marginal (Part I, Proposition 7.2, repeated as Part II, Equation (5)): the monomial inside the numerator must be $(u-2)t^3$. The exact symbolic check uses the corrected marginal.   
+
+\paragraph{Earlier results.}
+The zero-th binomial moment is the total number of edges. This is the formula
+in Part~I, with a direct edge bijection recently given by He~\cite{he}.
+His mark at an endpoint of a run does not sort edges by degree difference.
+The marginal correction used above was published by Mollard~\cite{mollard}.
+\begin{thebibliography}{9}
+\bibitem{ei} {\"O}. E\u{g}ecio\u{g}lu and V. Ir\v{s}i\v{c}.
+Fibonacci-run graphs II: Degree sequences. \emph{Discrete Applied Mathematics}
+300 (2021), 56--71. \href{https://doi.org/10.1016/j.dam.2021.05.018}{DOI}.
+\bibitem{ess} {\"O}. E\u{g}ecio\u{g}lu, E. Sayg{\i} and Z. Sayg{\i}.
+The irregularity polynomials of Fibonacci and Lucas cubes.
+\href{https://sites.cs.ucsb.edu/~omer/DOWNLOADABLE/irregular20.pdf}{Author copy}.
+\bibitem{he} Z. He. A direct edge-set difference for Fibonacci-run graphs.
+Zenodo (2026). \href{https://doi.org/10.5281/zenodo.24700704}{DOI}.
+\bibitem{mollard} M. Mollard. Distance cube polynomials of Fibonacci and
+Lucas-run graphs. \emph{Discrete Applied Mathematics} (2025).
+\href{https://doi.org/10.1016/j.dam.2025.06.040}{DOI}.
+\end{thebibliography}
+\end{document}

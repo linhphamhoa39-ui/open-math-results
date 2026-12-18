@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}[1]{\left[#1\right]}
+\title{Three conjectures on complementary sequences\\with advanced subscripts}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kimberling and Moses ask about two sequences that partition the positive
+integers and satisfy an equation involving forward indices.
+For $a_n=b_{hn}+b_{khn}$ with $h,k\ge2$, we obtain both sequences in closed
+form. The formulas prove the main recurrence in their Conjecture~6 and
+correct the proposed modulus and the lag in the second recurrence. For $a_n=b_n+b_{2n}$, we prove their
+Conjectures~18 and~19. The indices where $b_{3n+1}=4n+2$ have successive
+gaps $1,2,3,4,5$ and natural density $2/5$. All three results have also
+been checked in Lean~4.
+\end{abstract}
+
+Throughout, the sequences $a=(a_n)_{n\ge0}$ and $b=(b_n)_{n\ge0}$
+are strictly increasing, their ranges partition the positive integers,
+and $b_0=1$. These are the conventions of Kimberling and Moses~\cite{KM}.
+Brackets around a condition denote its indicator.
+
+\section{The equation with two proportional subscripts}
+
+\begin{theorem}\label{th:period}
+Suppose $h,k\ge2$, and put $q=k+1$, $g=hq$, $L=g+1$ and
+$e_n=\ind{q\nmid n}$. The equation $a_n=b_{hn}+b_{khn}$ has the unique
+solution
+\[
+ a_n=Ln+2+e_n,\qquad
+ b_{gt+r}=Lt+r+1+\ind{r\ge1+e_t}\quad(0\le r<g).
+\]
+It satisfies $a_{n+q}=a_n+Lq$ and $b_{n+gq}=b_n+Lq$.
+\end{theorem}
+
+\begin{proof}
+In the block $Lt+1,\ldots,L(t+1)$ place $a_t$ at position $2+e_t$.
+Enumerating the remaining $g$ integers in each block gives the displayed
+formula for $b$, proves strict increase and gives $b_0=1$.
+
+To evaluate $b_{hn}$, divide $hn$ by $g$. The quotient is
+$\lfloor n/q\rfloor$, and the remainder $h(n\bmod q)$ is either zero
+or at least two. Since $1+e_t$ is one or two, the indicator in the
+formula for $b$ reduces to $e_n$. Hence
+\[
+ b_{hn}=hn+\lfloor n/q\rfloor+1+e_n.
+\]
+As $k=q-1$, we have $e_{kn}=e_n$. The residues of $n$ and $kn$ modulo
+$q$ add to $q e_n$, so
+$\lfloor n/q\rfloor+\lfloor kn/q\rfloor=n-e_n$.
+The sum $b_{hn}+b_{khn}$ is therefore exactly $a_n$.
+
+If two solutions have different ranges, take the smallest $x$ at
+which their partitions differ. Interchange the solutions if necessary
+so that $x=a_i$ in the first one.
+Both $b_{hi}$ and $b_{khi}$ are positive and less than $x$.
+They occur with the same indices in the other solution because the
+ordered lists of $b$-terms below $x$ agree. Adding them gives
+$a'_i=x$, a contradiction. Equal ranges have equal increasing
+enumerations. Finally, $e_{t+q}=e_t$ gives both shift identities.
+\end{proof}
+
+The first shift yields
+$a_{n+k+2}-a_{n+k+1}=a_{n+1}-a_n$. The initial values
+$a_0=2$ and $a_r=rh(k+1)+r+3$ for $1\le r\le k$ are precisely those
+of Conjecture~6~\cite[p.~8]{KM}. The next initial value for this recurrence is $a_{k+1}=Lq+2$. The range of $a$ consists of the positive
+integers congruent to one of $a_0,\ldots,a_k$ modulo $Lq$. The proposed
+modulus $q(2k+h+1)$ fails for $h=3,k=2$. Here the initial terms are
+$2,13,23,32$, all already listed in the paper's Table~2. The last gives
+residue $8$ modulo the proposed $24$. The corrected modulus is $30$.
+
+The differences of $b$ repeat with lag $gq$. The conjectured lag
+$(k+2)hk+h-5=gq-5$ also fails. At $h=k=2$, this would give
+$b_{19}-b_{18}=b_6-b_5$, whereas the two differences are $24-22=2$
+and $8-7=1$. The corrected lag in this case is $18$.
+
+\section{The irregular subsequence}
+
+For this section, take $a_n=b_n+b_{2n}$.
+Theorem~17 of~\cite{KM} gives $a_n=4n+2+u_n$ for a bit $u_n\in\{0,1\}$.
+Removing $a_n$ from the four consecutive integers $4n+1,\ldots,4n+4$
+gives
+\[
+ b_{3n}=4n+1,\qquad b_{3n+1}=4n+3-u_n,\qquad b_{3n+2}=4n+4.
+\]
+At the three residues of the index modulo $3$, the defining equation
+now reads
+\begin{equation}\label{eq:bit}
+ u_{3n}=0,\qquad u_{3n+1}=1-u_n,\qquad u_{3n+2}=1-u_{2n+1}.
+\end{equation}
+For the last identity the two summands are $4n+4$ and
+$8n+7-u_{2n+1}$. These recurrences also give an independent construction.
+Both arguments on the right are smaller than the index on the left.
+The three block formulas for $b$ omit precisely $a_n$ and satisfy the
+equation by substitution. The uniqueness argument of Theorem~\ref{th:period}
+applies here as well.
+
+\begin{theorem}\label{th:gap}
+Let $S=\{n\ge0:b_{3n+1}=4n+2\}$. The set of differences between
+successive members of $S$ is $\{1,2,3,4,5\}$.
+\end{theorem}
+
+\begin{proof}
+Membership of $n$ in $S$ means $u_n=1$. Equation~\eqref{eq:bit} gives
+$u_{9m+1}=1-u_{3m}=1$ and $u_{9m+5}=1-u_{6m+3}=1$. These two residue
+classes have successive gaps four and five, so every gap in $S$ is
+at most five. For the reverse inclusion, direct use of~\eqref{eq:bit}
+gives the following pairs of consecutive members of $S$.
+\[
+\begin{array}{c|ccccc}
+\text{gap} & 1&2&3&4&5\\ \hline
+\text{pair} &(13,14)&(5,7)&(7,10)&(1,5)&(68,73)
+\end{array}
+\]
+For example, $u_{68},\ldots,u_{73}$ are $1,0,0,0,0,1$.
+\end{proof}
+
+The positions listed alongside Conjecture~18 in~\cite[p.~15]{KM}
+start at one. The formulas for $b_{3n+1}$ and $S$ start at zero.
+Translation by one preserves the successive differences and density.
+
+\begin{theorem}\label{th:density}
+The natural density of $S$ exists and is $2/5$.
+\end{theorem}
+
+\begin{proof}
+Starting at index $j$, stop when $3\mid j$. At the other two residues
+form the new index by the corresponding rule in~\eqref{eq:bit}.
+The parity of the number of continuations before stopping gives $u_j$.
+
+For a specified string of $d$ continuation residues in $\{1,2\}$,
+the starting indices realizing the string form one class modulo $3^d$.
+On that class $n=3^d t+r$, $0\le r<3^d$, the current index is
+$2^e t+c$, where $e$ counts the residues equal to two.
+At depth zero this is just $t$. At the next step exactly one of the
+three residues of $t$ gives each prescribed residue of $2^e t+c$,
+since $2^e$ is a unit modulo three. Writing $t=3v+w$ in that class
+produces the same affine form in $v$, with coefficient $2^e$ after a
+one and $2^{e+1}$ after a two. This proves the claim by induction
+and gives one terminating class for each continuation string.
+
+Thus indices stopping after exactly $j$ continuations have density
+$2^j/3^{j+1}$. Those still undecided after $d$ continuations have
+density $(2/3)^d$. The partial union of the odd-stopping classes and
+that union together with all undecided classes sandwich $S$.
+Their density difference tends to zero, proving existence and giving
+\[
+ \sum_{\substack{j\ge0\\j\ {\rm odd}}}\frac{2^j}{3^{j+1}}
+ =\frac{2/9}{1-4/9}=\frac25.\qedhere
+\]
+\end{proof}
+
+\paragraph{Verification and earlier observations.}
+Bogdanov gave the $h=k=2$ formula in 2019~\cite{Bogdanov}, before
+Theorem~3 of~\cite{KM}. Equal frequencies of finite residue itineraries
+for generalized Collatz maps follow more generally from Kionke's
+Lemma~6(iii)~\cite{Kionke}.
+For the irregular equation, the original MathOverflow discussion
+includes Ilya Bogdanov's estimates, John Blythe Dobson's residue
+observations, and Wolfgang's numerical estimate of two limiting
+proportions~\cite{MO}. The corresponding sequences are also tabulated
+in the OEIS~\cite{OEIS}. The Lean proof of Theorem~\ref{th:density}
+bounds the discrepancy $\left|\sum_{i<3^d}(5u_{ai+s}-2)\right|$ by
+$3\cdot2^d$ for $3\nmid a$. Splitting the progression into three
+residues gives two shorter discrepancies, since the constant terms
+cancel. Dividing a general prefix into blocks and a final short
+remainder then yields the ordinary natural-density limit.
+
+\begin{thebibliography}{9}
+\bibitem{KM} C. Kimberling and P. J. C. Moses,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf}{Complementary equations with advanced subscripts},
+\emph{J. Integer Sequences} \textbf{24} (2021), Article 21.3.3.
+\bibitem{Bogdanov} I. Bogdanov,
+\href{https://mathoverflow.net/questions/342867}{Answer to the question on
+the difference of two integer sequences}, MathOverflow, 2019.
+\bibitem{Kionke} S. Kionke,
+A geometric approach to divergent points of higher dimensional Collatz
+mappings, \emph{Monatsh. Math.} \textbf{182} (2017), 851--863.
+\bibitem{MO} C. Kimberling,
+\href{https://mathoverflow.net/questions/336348}{Simple-looking sequences $A$ and $B$ defined by a complementary equation},
+MathOverflow, question 336348, 2019, with answers.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of
+Integer Sequences}, entries \href{https://oeis.org/A304799}{A304799},
+\href{https://oeis.org/A304800}{A304800},
+\href{https://oeis.org/A304809}{A304809} and
+\href{https://oeis.org/A304810}{A304810}.
+\end{thebibliography}
+\end{document}

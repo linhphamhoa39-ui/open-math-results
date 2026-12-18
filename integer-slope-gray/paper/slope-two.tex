@@ -1,0 +1,181 @@
+\section{The slope-two construction}
+\label{app:two}
+We give the construction for $q=2$, using the same suffix languages as in the main text.
+
+Suppose the current zero run has length $a\geq1$. Write $Z_a$ for
+the language of allowable suffixes after this prefix. Once a one run has
+begun, write $O_c$ if $c\geq0$ more ones can be read before the next
+zero. A zero leads from $Z_a$ to $Z_{a+1}$ and from $O_c$ to $Z_1$.
+A one leads from $Z_a$ to $O_{2a-2}$, since the newly started run may
+have length at most $2a-1$. In $O_c$ a one is allowed exactly when
+$c>0$, and leads to $O_{c-1}$. For a remaining suffix of width $w$,
+the state $O_c$ with $c\geq w$ implements unrestricted initial ones.
+
+At even width $2k$, read $00,01,10,11$ as digits $0,1,2,3$.
+The first digit determines the state for the remaining $2k-2$ bits.
+\[
+\begin{array}{c|cccc}
+ &0&1&2&3\\\hline
+O_c& Z_2 & O_0 & Z_1\ (c\geq1)& O_{c-2}\ (c\geq2)\\
+Z_a& Z_{a+2} & O_{2a} & Z_1 & O_{2a-3}\ (a\geq2)
+\end{array}
+\]
+A path in a state at a given width will always mean a spanning path in
+its one-bit graph. Write $U\sim_S V$ when $S$ has such a path with
+endpoints $U,V$. The order can be reversed. If successive child digits
+differ in one bit and successive child paths have a common suffix at
+their join, then prefixing each path by its digit gives a one-bit
+transition. Visiting each available child exactly once gives spanning
+and uniqueness.
+
+Define $E_k=1^k$ and $F_k=2\,1^{k-1}$ in the two-bit alphabet.
+Use four more landmarks
+\[
+ G_k=0F_{k-1},\qquad D_k=3E_{k-1},\qquad
+ H_k=0D_{k-1},\qquad T_k=3G_{k-1}.
+\]
+When a row is being assembled, unindexed endpoints inside a child have
+index $k-1$ and endpoints of the assembled state have index $k$.
+
+\begin{lemma}\label{inductive}
+At every $k\geq3$ all the path assertions in the following table hold.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+\text{state}&\text{endpoints}&\text{state}&\text{endpoints}\\\hline
+O_1, Z_1&E,F& Z_2&E,D\ \text{and}\ F,D\\
+O_0&E,G& O_2,O_5&E,H\\
+Z_2,O_3&F,G& O_2&E,T\\
+&&Z_3&F,T
+\end{array}
+\]
+In addition, the following two assertions hold simultaneously.
+\begin{itemize}
+\item $K_a$, for $a\geq2$. There is one word $X$ such that
+$E\sim_S X$ and $F\sim_S X$ both hold in each of the states
+$S=O_{2a}$ and $S=Z_{a+2}$.
+\item $P_t$, for $t\geq1$. There is one word $Y$ such that
+$E\sim_{O_{2t}}Y$ and $E\sim_{O_{2t+3}}Y$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+At $k=3$ we have $E=111,F=211,G=021,D=311,H=031,T=302$ in
+the two-bit alphabet. For every $K_a$ take $X=300$. For $P_1$ take
+$Y=031$, and for $t\geq2$ take $Y=300$. The tables below give explicit
+one-bit paths. They cover all parameters since, at this width,
+$O_c=O_6$ when $c\geq6$ and $Z_a=Z_4$ when $a\geq4$. For the
+second identity, the first one run after the existing zeros fits within
+the remaining six positions; later runs obey the same rule in either
+state.
+
+Assume the assertions at width $2k-2$. First take $c\geq2$ and a
+path $E\sim_{O_{c-2}}Y$. From either start $E_k$ or $F_k$ we can
+reach $3Y$ in $O_c$, by the two rows below. The last column lists the
+three suffixes at the joins in chronological order.
+\[
+\begin{array}{c|c|c}
+\text{parent start}&\text{child digits}&\text{joining suffixes}\\\hline
+E_k&1,0,2,3&G,F,E\\
+F_k&2,0,1,3&F,G,E
+\end{array}
+\]
+For instance, the first row uses $E\sim_{O_0}G$,
+$G\sim_{Z_2}F$, $F\sim_{Z_1}E$, then the given path to $Y$.
+
+For $a\geq2$, take either $J=E$ or $J=F$ and suppose
+$J\sim_{O_{2a-3}}Y$. From either parent start we obtain a path to
+$3Y$ in $Z_a$. Take the word $X$ supplied by $K_a$ at the smaller
+width and let $\bar E=F$, $\bar F=E$. Use the following rows.
+\[
+\begin{array}{c|c|c}
+\text{parent start}&\text{child digits}&\text{joining suffixes}\\\hline
+E_k&1,0,2,3&X,\bar J,J\\
+F_k&2,0,1,3&F,X,J
+\end{array}
+\]
+The two choices of $J$ use the same common $X$.
+In all four rows the first suffix is $E_{k-1}$, including a parent
+start $F_k=2E_{k-1}$.
+
+For $K_a$ at the new width, the old $P_{a-1}$ supplies a common
+end $Y$ in states $O_{2a-2}$ and $O_{2a+1}$. Apply the $O$ construction
+in $O_{2a}$ and the $Z$ construction in $Z_{a+2}$ with $J=E$.
+All four paths end at $3Y$. For a new $P_t$ with $t>1$, start from
+the old $P_{t-1}$ and apply the $O$ construction twice. The two new
+ends are the same $3Y$. For $P_1$ use the two new fixed paths ending at
+$H_k$, constructed next.
+
+In the next table the suffix sequence includes its two ends.
+Writing $X_2$ for a witness of the old $K_2$, substitution into the
+child-state table verifies each row.
+\[
+\begin{array}{c|c|c|l}
+\text{state}&\text{parent endpoints}&\text{digit order}&
+\text{suffix sequence}\\\hline
+O_0&E_k,G_k&1,0&E,G,F\\
+O_1&E_k,F_k&1,0,2&E,G,F,E\\
+Z_1&E_k,F_k&1,0,2&E,T,F,E\\
+Z_2&F_k,G_k&2,3,1,0&E,F,E,X_2,F\\
+O_3&F_k,G_k&2,3,1,0&E,F,E,G,F\\
+O_2&E_k,H_k&1,3,2,0&E,G,E,F,D\\
+O_5&E_k,H_k&1,3,2,0&E,G,F,E,D
+\end{array}
+\]
+To reach $D_k=3E$ in $Z_2$ from either start, use the $Z$
+construction with $J=F$ and $F\sim_{O_1}E$. To reach $T_k=3G$
+in $O_2$, use the $O$ construction with the last path
+$E\sim_{O_0}G$. To reach $T_k$ from $F_k$ in $Z_3$, use the $Z$
+construction with $J=F$ and $F\sim_{O_3}G$. This completes the
+simultaneous induction.
+\end{proof}
+
+\begin{proof}[Completion of the slope-two case]
+For $n=2k$ and $k\geq3$, all allowable words form the state $O_{2k}$.
+Assertion $K_k$ supplies a path from $E_k$. For $n=2k+1$, the words
+starting in zero form $0Z_1$ and the words starting in one form
+$1O_{2k}$. Follow the first path from $0F_k$ to $0E_k$, change the
+initial bit, and follow the path in $1O_{2k}$ starting at $1E_k$.
+The paths for $0\leq n\leq5$ appear below.
+\end{proof}
+
+\subsection*{Base cases}
+The initial and final words below are hexadecimal integers padded on
+the left to the stated number of bits. Each character in the flip
+string is the index of one bit to toggle, numbered from zero at the
+right. Thus each row is a directly reconstructible list. To check
+coverage, apply the suffix-state transitions to the binary words
+of the given length and compare with the listed words. The width-six $K_a$ and $P_t$ for $t\geq2$ use $300$ in the two-bit alphabet, or hexadecimal $30$. For $P_1$ the endpoint is $031$, or hexadecimal $0D$.
+
+\begin{center}\scriptsize
+\begin{tabular}{ccl@{\quad}c}
+State & Start & Flip string at width six & End\\\hline
+$O_{1}$ & 15 & \texttt{020104101210131020151030102010} & 25\\
+$Z_{1}$ & 15 & \texttt{020103102040103101210131050131012010} & 25\\
+$O_{0}$ & 15 & \texttt{0201041012010301210} & 09\\
+$Z_{2}$ & 25 & \texttt{01021013104013010205020103102010410131012101310} & 09\\
+$O_{3}$ & 25 & \texttt{010210131040130102050201041012010301210} & 09\\
+$Z_{2}$ & 15 & \texttt{02010310201041012103010210151012101310401301020} & 35\\
+$Z_{2}$ & 25 & \texttt{01021013105013101210131014010302010310501301020} & 35\\
+$O_{2}$ & 15 & \texttt{020105010204010210131050131012101310} & 0D\\
+$O_{5}$ & 15 & \texttt{020105010203012104013101210151012010301210} & 0D\\
+$O_{2}$ & 15 & \texttt{020104101210131020151030102010402010} & 32\\
+$Z_{3}$ & 25 & \texttt{01021013105013101210131014010302010310501210302010} & 32\\
+$O_{4}$ & 15 & \texttt{02010410121013102015103010201040302013010} & 30\\
+$O_{4}$ & 25 & \texttt{01021013105012103010210140102050302013010} & 30\\
+$O_{6}$ & 15 & \texttt{0201041012101310201510301020104030102103101} & 30\\
+$O_{6}$ & 25 & \texttt{0102101310501210301021014010205030102103101} & 30\\
+$Z_{4}$ & 15 & \texttt{020103102010410131012101310501310120104030102103101} & 30\\
+$Z_{4}$ & 25 & \texttt{010210131050131012101310140103020103105012010302101} & 30\\
+\end{tabular}
+\end{center}
+For the unrestricted small widths the same notation gives the following paths.
+\begin{center}\small
+\begin{tabular}{rclc}
+$n$ & Start & Flip string & End\\\hline
+0 & 0 & \texttt{} & 0\\
+1 & 0 & \texttt{0} & 1\\
+2 & 0 & \texttt{010} & 2\\
+3 & 1 & \texttt{012010} & 4\\
+4 & 0 & \texttt{101203010210} & 9\\
+5 & 0 & \texttt{02010203104012010302010} & 13\\
+\end{tabular}
+\end{center}

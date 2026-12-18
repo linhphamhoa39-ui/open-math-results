@@ -1,0 +1,154 @@
+\section{A common construction for all slopes at least five}
+\label{sec:buffer}
+Color a word by the parity of its number of ones. If two points in the
+same color class bound a path, its interior contains one more point of
+the opposite color. We use this constraint to select the two boundary
+points before constructing the path. The parity bound for the unrestricted
+language was proved in \cite[Corollary~1]{BKV}. We need it at every
+state encountered during the construction. For a state $s$, put
+$\chi_s(n)=\sum_{w\in L_s(n)}(-1)^{|w|_1}$.
+
+\begin{lemma}\label{signlemma}
+For $q\ge2$, every suffix state satisfies $|\chi_s(n)|\le1$.
+\end{lemma}
+\begin{proof}
+Let $J(t)$ be the indicator of the nonnegative multiples of $q+2$,
+and put $I(t)=J(t)+J(t-q-1)$. Then
+\begin{align*}
+ \chi_{O_c}(n)&=(-1)^n\{I(n)-I(n-c-1)\},\\
+ \chi_{Z_a}(n)&=(-1)^n\{J(n)-J(n-qa)\}.
+\end{align*}
+To see this, give length the variable $x$, put $u=-x$, and form the
+ordinary generating functions of the signed counts. A zero prefix
+multiplies a child's series by $x$ and a one prefix multiplies it by $u$.
+Writing $D=1-u^{q+2}$, the series for $O_c$ and $Z_a$ are
+\[
+ A_c=(1-u^{c+1})(1+u^{q+1})/D,\qquad B_a=(1-u^{qa})/D .
+\]
+Indeed substitution gives $A_0=1+x B_1$,
+$A_{c+1}=1+x B_1+u A_c$ and
+$B_a=1+x B_{a+1}+u A_{qa-2}$. The constant terms and these recurrences
+determine every coefficient by induction on length. Extracting
+coefficients gives the two formulas. The residues $0$ and $q+1$
+are distinct modulo $q+2$, so $I$ and $J$ take only the values zero and one.
+\end{proof}
+
+Fix $q\ge5$ for the rest of this section. Give $O_c$ the type
+$t=\min(c,5)$, give $Z_1$ type 6 and every $Z_a$ with $a\ge2$ type 7.
+If $l,r$ denote the types after a zero and a one, the transitions of
+Section~1 give the following eleven possibilities; a dash denotes an
+absent child.
+\[
+\begin{array}{c|ccccccccccc}
+ t&0&1&2&3&4&5&5&6&6&6&7\\
+ l&6&6&6&6&6&6&6&7&7&7&7\\
+ r&-&0&1&2&3&4&5&3&4&5&5
+\end{array}
+\]
+In four remaining positions every zero run followed by a one run fits
+the slope bound. Only the allowance on the initial ones can exclude a
+word. Encode a fixed-width word by its usual big-endian binary integer.
+For $t<4$ its legal four-bit set is
+$F_t=\{0,\ldots,15-2^{3-t}\}$. For $t\ge4$ it is
+$F_t=\{0,\ldots,15\}$. Put
+\[
+ K_t=F_t \ (t\ne3),\qquad K_3=F_3\setminus\{3,7,11\}.
+\]
+Every $K_t$ has equally many even- and odd-weight words.
+At width $4+h$ reserve the words $x0^h$ for $x\in K_t$, reading $x$
+in four bits. Each is legal because appending zeros is always allowed.
+
+Use the following two reserved words as boundary points, with the
+choice indexed by $z=\chi_s(4+h)$. Entries are given before zero padding.
+\[
+\begin{array}{c|rrr}
+t & z=-1 & z=0 & z=1\\\hline
+0&(3,5)&(1,3)&(1,7)\\
+1&(5,9)&(5,7)&(7,11)\\
+2&(3,9)&(3,11)&(11,13)\\
+3&(5,9)&(5,13)&(1,13)\\
+4&(3,5)&(1,3)&(1,7)\\
+5&(3,5)&(1,5)&(7,11)\\
+6&(3,5)&(1,5)&(1,7)\\
+7&(5,15)&(5,13)&(7,13)
+\end{array}
+\]
+For $z=1$ both boundary points have odd weight, for $z=-1$ both have
+even weight, and for $z=0$ they have opposite weights. Write $(A,B)$
+for the indicated pair.
+
+\begin{lemma}\label{bufferlemma}
+For every suffix state $s$ of type $t$ and every $h\ge1$, there is a
+one-bit path from $A0^h$ to $B0^h$ whose interior consists exactly of
+the words of $L_s(4+h)$ outside the reserved set.
+\end{lemma}
+\begin{proof}
+First consider $h=1$. The child words have length four, so the legal
+five-bit integers form $U=F_l\cup(16+F_r)$, omitting an absent child
+here and below. The reserved words have codes $2K_t=\{2x:x\in K_t\}$.
+The finite test given below finds a one-bit path from $2A$ to $2B$
+with interior $U\setminus 2K_t$ in each of the eleven cases.
+
+Now take $h\ge2$ and apply the lemma at the children. Suppress the
+common $h-1$ trailing zeros on their reserved words. Their resulting
+five-bit codes form
+\[
+ U=K_l\cup(16+K_r),\qquad X=U\setminus 2K_t .
+\]
+The parent reserved words lie in this union. For each child add a
+labelled edge between its boundary points inside $U$, translating the
+right pair by 16. Its ends belong to $X$ since all boundary codes in the
+table are odd, whereas all parent reserved codes are even. Traversing
+this edge will mean traversing the whole child path through its exterior.
+Let $i,j$ be the signed counts of the children before prefixing, taking
+$j=0$ if the right child is absent. By the first-bit partition the
+parent sign is $i-j$. Lemma~\ref{signlemma} gives
+$|i|,|j|,|i-j|\le1$.
+
+For every admissible pair of signs, the finite test finds a path from
+$2A$ through all of $X$ to $2B$ using each labelled edge exactly once.
+Restore the common zero suffix and replace each labelled edge by the
+child path, reversing it if necessary. The inserted interiors lie
+outside the corresponding child reserved sets. They are disjoint from
+each other because their first bits differ, and disjoint from $U$ by
+construction. Their union with $X$ is exactly the parent exterior.
+All ordinary steps are one-bit steps after padding. This proves the
+induction.
+
+For completeness, the finite test can be reproduced with the following
+recursion. At an initial case use $F_l,F_r$, no labels, and
+$i=\sum_{x\in F_l}(-1)^{|x|_1}$, with $j$ defined likewise.
+In a recursive case use $K_l,K_r$ and the labelled edges just described.
+Check $2K_t\subseteq U$ in each case. Starting at $v=2A$, let $S=X$ be
+the unvisited interior and $H$ the set of unused labels. Compute a Boolean
+$D(v,S,H)$ as follows.
+\begin{itemize}
+\item For $S=\varnothing$ return true exactly if $H=\varnothing$
+and $v$ differs from $2B$ in one bit.
+\item Otherwise try each $w\in S$. If $v,w$ differ in one bit, try
+$D(w,S\setminus\{w\},H)$. For every label $e\in H$ joining $v,w$, also
+try $D(w,S\setminus\{w\},H\setminus\{e\})$. Return true if any trial succeeds.
+\end{itemize}
+The initial calls return true in all eleven cases. The recursive calls do
+so in all $3+10\cdot7=73$ cases. For example, in the recursive case
+$(t,l,r)=(0,6,-)$ with $i=j=0$, a route is
+\[
+ 2,3,11,9,1,\boxed{5},13,15,7,6.
+\]
+The step from 1 to the boxed 5 uses the left child's labelled edge.
+The implementation stores the successful routes; verifying a stored
+route requires only one pass through its vertices.
+\end{proof}
+
+\begin{proposition}\label{large}
+For $q\ge5$, $W_{q,n}$ has a one-bit Gray code at every width.
+\end{proposition}
+\begin{proof}
+At $n\le4$ the unrestricted language is the full cube. At $n\ge5$ the
+root state $O_n$ has type 5 and its reserved words form a four-dimensional
+cube with $n-4$ trailing zeros. A reflected Gray path on this cube can
+end at any prescribed vertex by translation. End it at the first
+boundary point, then follow the interior of the path of
+Lemma~\ref{bufferlemma} in order. Its final boundary point already lies
+on the cube path and is omitted. Each word has now been visited once.
+\end{proof}

@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{proposition}{Proposition}
+\title{The period-one case of the arithmetic-periodicity test for partition games}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+In the partition game with finite cut set $C\subset\mathbb Z_{>0}$, a
+$c$-cut splits a heap into $c+1$ positive heaps of the same total size,
+with $c\in C$. Write $G(n)$ for the Sprague--Grundy value of a heap of
+size $n$. The value of a move is the bitwise exclusive or of the values
+of the resulting heaps. Thus $G(n)$ is the least nonnegative integer
+which is not the value of a move from $n$.
+
+Dailly, Duch\^ene, Larsson and Paris~\cite[Def.~2, Open Problem~3]{DDLP}
+ask whether the first two conditions of their arithmetic-periodicity test
+imply the third. For an admissible period $p$ and a power of two $s\le p$,
+AP1 requires $G(n+p)=G(n)+s$ for $1\le n\le3p$.
+AP2 requires the first $p$ values to have image $\{0,\ldots,s-1\}$.
+AP3 requires every $g<s$ to occur, at each $3p<n\le4p$, as the value
+of a move with $c\ge2$. Here $g$ is nonnegative.
+Their definition includes $s=2^0$.
+
+\begin{proposition}
+At $p=s=1$, conditions AP1 and AP2 hold together precisely when
+$1,2\in C$. Under these conditions AP3 holds precisely when $3\in C$.
+\end{proposition}
+\begin{proof}
+Every rule set has $G(1)=0$, so AP2 holds. AP1 asks for
+$G(2)=1$, $G(3)=2$ and $G(4)=3$.
+The first equality holds exactly when the cut into two singletons is
+allowed. In its presence, the move $3=1+2$ has value one. To attain
+value zero as well, the cut $3=1+1+1$ must be allowed. Thus the first
+two equalities force $1,2\in C$.
+
+Conversely, with these cuts present, the values available at four are
+two from $1+3$, zero from $2+2$, and one from $1+1+2$. A third cut
+may add four singletons, of value zero. This proves $G(4)=3$ in both
+cases. AP3 now asks for a move of value zero from four using at least
+three parts. The three-part partition has value one, so the four
+singletons give the only possibility. This move is legal exactly when
+$3\in C$.
+\end{proof}
+In particular $C=\{1,2,4\}$ gives a negative answer even under the
+additional bound $\max C\le4p$ of the authors' Theorem~9. Its values
+$0,1,2,3,1$ through size five are already given by their Table~1.
+The last value also shows where the period-one extrapolation first fails.
+
+\begin{thebibliography}{1}
+\bibitem{DDLP} A.~Dailly, E.~Duch\^ene, U.~Larsson and G.~Paris,
+Partition games, \emph{Discrete Appl. Math.} \textbf{285} (2020), 509--525.
+\href{https://doi.org/10.1016/j.dam.2020.05.032}{doi:10.1016/j.dam.2020.05.032}.
+\end{thebibliography}
+\end{document}

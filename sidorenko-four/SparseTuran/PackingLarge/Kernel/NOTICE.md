@@ -1,0 +1,3 @@
+The kernel-oriented bit-blaster, LRAT checker, and witness-generation routines in this directory are adapted from Tejasvi Singh Tomar’s NativeTrust 1.1.0. The original source is available at [commit 903d989f](https://github.com/tejasvi/native-trust/tree/903d989f4b1057ab97c7ed5b7cd7bd78e4c3bc28/addons/bvs). Its [Apache 2.0 license](LICENSE) accompanies these files.
+
+This port targets Lean 4.19. It uses that release’s list representation for CNFs and its four unary bit-vector operations. The local tactic takes the reflected expression directly from Lean’s bit-vector frontend. Compiled code chooses the SAT certificate. The kernel checks the bit-blasting computation, each group of propagation steps, and the derivation of the final empty clause.

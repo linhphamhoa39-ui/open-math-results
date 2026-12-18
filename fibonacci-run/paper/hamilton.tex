@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Hamilton cycles in Fibonacci-run graphs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Fibonacci-run graph $R_n$ has a Hamilton cycle exactly when
+$n\ge4$ and $n\equiv1\pmod3$. This settles the cycle question of
+E\u{g}ecio\u{g}lu and Ir\v{s}i\v{c}. We cut a linear number of edges
+of the Baril--Kirgizov--Vajnovszki Hamilton path and give the replacement
+edges explicitly. Increasing the dimension by twelve inserts eight cuts.
+After contracting unchanged path segments, their effect is to subdivide
+three connections with the same boundary pairs. Four finite diagrams
+therefore establish connectedness in every remaining dimension.
+\end{abstract}
+
+\section{The graph and the path}
+The vertices of $R_n$ are the words $w\in\{0,1\}^n$ such that in
+$w00$ every run of ones is immediately followed by a strictly longer
+run of zeros. Edges change one coordinate. Throughout, a cycle is
+simple and has at least three vertices.
+\begin{theorem}\label{thm:class}
+For every $n\ge0$, the graph $R_n$ contains a Hamilton cycle if and
+only if $n\ge4$ and $n\equiv1\pmod3$.
+\end{theorem}
+E\u{g}ecio\u{g}lu and Ir\v{s}i\v{c} proved the congruence obstruction and
+asked whether the permitted dimensions admit cycles
+\cite[\S9, Lemma 9.1 and Table 1]{EI}. Their table records the exception
+$R_1=K_2$, as well as cycles in $R_4,R_7,R_{10}$.
+Baril, Kirgizov and Vajnovszki constructed Hamilton paths in every
+dimension and explicitly left the cycle question open
+\cite[Corollary 8 and the discussion following it]{BKV}.
+Kirgizov retained the cycle question in his 2026 habilitation
+\cite[\S3.2.1]{HDR}.
+
+Reverse $w00$ and set $m=n+2$. This
+identifies $R_n$ with the graph of zero-initial $1$-decreasing words of
+length $m$ used in~\cite{BKV}; the first two bits are fixed zeros.
+Let $Z_m$ be their published ordered list. Write $V_j$ for the prefix
+of length $j$ of $001001\cdots$. For $m\ge3$, the list starts at
+$0V_{m-1}$ and ends at $V_m$. We denote these two vertices by $S$ and
+$T$. The path uses every vertex once, and integer labels below are
+binary words read from the right in this reversed representation.
+
+Each edge changes the parity of the Hamming weight. The endpoints of
+this spanning path have respective weights $\lfloor(m-1)/3\rfloor$ and
+$\lfloor m/3\rfloor$. When $3\nmid m$ their weights have the same
+parity, so the path has an even number of edges and $R_n$ has an odd
+number of vertices. Every cycle has even length. This proves necessity
+for positive dimensions, since $m=n+2$ and $R_1$ has just two
+vertices. In dimension zero the graph has one vertex.
+
+\section{Cutting a spanning path}
+Suppose we remove distinct edges from an oriented Hamilton path. For each
+cut choose an ordered pair $(P,E)$ of its endpoints. This order is used to
+specify replacement edges. Give the cut sign $+$ if $P$ precedes $E$ in
+the original path, and sign $-$ otherwise. The cuts split the path into
+disjoint nonempty intervals; successive cuts can leave a one-vertex
+interval.
+
+We use two lists of cuts, one starting at $S$ and the other at $T$.
+For each list, join its starting vertex to its first $P$, then each $E$
+to the next $P$. Join the last $E$ in one list to the last $E$ in the
+other. They use every cut exactly once between them. At every vertex,
+the number of incidences after inserting these bridges is two. Indeed,
+each removed edge frees one incidence at each of its two endpoints,
+and the endpoints of the original path each require one further
+incidence. These are exactly the incidences supplied by the new edges.
+
+To check connectivity, replace each surviving interval by a connection
+between its two endpoint ports. For a singleton interval these are two
+names for the same vertex, with a length-zero connection between them.
+Every original vertex is on one of the intervals. Consequently a connected
+port diagram yields a connected spanning multigraph with all degrees two,
+counting multiplicity. If all bridges join adjacent vertices of the host
+graph, there are no loops. A double edge would exhaust the degrees of
+both its vertices and form a two-vertex component. With at least three
+vertices the resulting spanning multigraph is therefore a simple cycle.
+
+\input{hamilton-construction}
+
+\section{A dimension-twelve recurrence for connectedness}
+In dimensions $n=13+3q$, the number of cuts is
+$2q+6+\mathbf 1_{q\bmod4<2}$. Group the spatial list into the
+initial strip of ordinary $A$ cuts (including $A_8,A_5$), the middle strip,
+and the final distinguished cut $B_9$. The latter also begins the
+chronological $B$ sweep. In the port diagram the exit of the middle
+strip is joined to the pivot of the second chronological $B$ cut by a path
+through $P(B_9),T,E(B_9)$, in that order. Contract this path for the
+comparison below.
+
+Increase $n$ by twelve and retain the names of all old cuts. Give the
+final high-coordinate $A$ cut in each dimension the same distinguished
+name. In increasing coordinate order the four new ordinary $A$ cuts,
+denoted $A_1,A_2,A_3,A_4$ in this paragraph, have coordinates
+$n-2,n+1,n+4,n+7$. Denote the four new $B$ cuts in increasing
+order by $B_1,B_2,B_3,B_4$; their coordinates are
+$n+2,n+5,n+8,n+11$. These local subscripts label the eight new cuts
+only. The spatial order in Section~\ref{sec:construction} gives
+the following changes:
+\begin{itemize}
+\item Append $A_1^-,A_2^-,A_3^-,A_4^-$ to the initial strip.
+Prepend $B_3^+,B_2^-$ and append $B_1^-,B_4^+$ to the middle strip.
+\item In the chronological $A$ sweep insert $A_1,A_2,A_3,A_4$ just before
+its distinguished high-coordinate cut. In the $B$ sweep insert
+$B_4,B_3,B_2,B_1$ just after $B_9$.
+\end{itemize}
+For example, the four new $B$ indices have original order
+$3,2,1,4$ after restricting to them. Existing $B$ indices move by four
+in the temporal index that determines their group and sign; its residue
+modulo four is preserved.
+
+In the old contracted diagram let $xy$ be the connection from the last
+port of the initial strip to the first of the middle strip. Let $ui$
+be the contracted connection following the last middle port, and $fg$
+the chronological bridge just before the distinguished $A$ cut.
+Write $P_a,E_a$ for the pivot and exit of any cut $a$.
+In the new contracted diagram the three paths replacing these connections are
+\[
+\begin{array}{rl}
+x \leadsto y:&
+ x, E_{A_1}, P_{A_2}, E_{A_3}, P_{A_4}, P_{B_3}, E_{B_4},\\[-2pt]
+ & P_{B_4},P_{B_1},E_{B_2},E_{B_3},P_{B_2},y,\\
+u \leadsto i:& u,E_{B_1},i,\\
+f \leadsto g:& f,P_{A_1},E_{A_2},P_{A_3},E_{A_4},g .
+\end{array}
+\]
+Each adjacent pair here is either a spatial interval or a chronological
+bridge from the two insertion rules. All sixteen new ports occur once.
+Every other connection keeps its two ends. Connectedness therefore
+passes from dimension $n$ to dimension $n+12$.
+
+The four initial diagrams can be checked in the following explicit
+form. Number the surviving intervals $1,\ldots,d+1$ along the original
+path, where $d$ is its number of cuts. Each row lists them in cyclic
+order after inserting the bridges; a minus sign means traversing an
+interval backwards. Either direction may be used for a singleton.
+\[
+\begin{array}{c|l}
+ n & \text{signed interval order} \\ \hline
+13& -3,-1,2,-6,4,8,-7,-5\\
+16& 7,-6,8,10,-9,-4,-2,1,3,-5\\
+19& -7,-4,-2,1,3,5,10,-11,-9,6,8\\
+22& 10,-7,8,11,13,-12,-6,-4,-2,1,3,5,9
+\end{array}
+\]
+For example, the eight integer labels $4,6,2,3,1,9,8,0$ form a
+cycle in $R_4$ in our bit convention. Together with the three small
+cases recorded in~\cite[Table 1]{EI}, the induction proves
+sufficiency and completes the proof of Theorem~\ref{thm:class}.
+
+\begin{thebibliography}{9}
+\bibitem{EI} Ö. E\u{g}ecio\u{g}lu and V. Ir\v{s}i\v{c},
+Fibonacci-run graphs I: Basic properties,
+\emph{Discrete Applied Mathematics} \textbf{295} (2021), 70--84.
+\href{https://doi.org/10.1016/j.dam.2021.02.025}{doi:10.1016/j.dam.2021.02.025}.
+\bibitem{BKV} J.-L. Baril, S. Kirgizov and V. Vajnovszki,
+Gray codes for Fibonacci $q$-decreasing words,
+\emph{Theoretical Computer Science} \textbf{927} (2022), 120--132.
+\href{https://doi.org/10.1016/j.tcs.2022.06.003}{doi:10.1016/j.tcs.2022.06.003}.
+\bibitem{HDR} S. Kirgizov, \emph{Combinatorial Contemplations},
+habilitation, Université Bourgogne Europe, 2026.
+\href{https://kirgizov.link/publications/kirgizov-hdr.pdf}{Author's manuscript}.
+\end{thebibliography}
+\end{document}

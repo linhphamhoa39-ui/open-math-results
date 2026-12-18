@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An isolated admissible offset for a complementary equation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two increasing sequences partitioning the positive integers, consider the
+equation $a_n=u b_n+v b_{n+k}+c$ with $b_0=1$. We prove the sufficiency
+direction of the threshold conjectured by Kimberling and Moses for all
+positive $u,v,k$. For $k=1$ we determine all admissible offsets. In addition
+to the predicted interval there is one isolated integer, and every admissible
+offset gives a unique solution.
+\end{abstract}
+
+The sequences in this note are indexed from zero. Their entries are positive
+integers, their ranges are disjoint and their union is the set of positive
+integers. Kimberling and Moses~\cite[Conj.~20]{KM} proposed that for
+$1\le u\le v$ and $k\ge1$ the equation
+\begin{equation}\label{eq}
+ a_n=u b_n+v b_{n+k}+c,\qquad b_0=1,
+\end{equation}
+has a unique solution exactly when $c\ge 2-u-v+k-vk$.
+
+\begin{theorem}\label{reg}
+Let $u,v\ge1$ and $k\ge0$. For $c\ge 2-u-v+k-vk$, equation~\eqref{eq}
+has a unique solution.
+\end{theorem}
+\begin{proof}
+For any strictly increasing candidate $b$ starting at one, put
+$A_i=u b_i+v b_{i+k}+c$. Consecutive $A_i$ differ by at least $u+v\ge2$,
+and
+\[
+ A_i-b_{i+k}\ge u+(v-1)(k+1)+c\ge1.
+\]
+Start with $b_0=1$. Once $b_m$ is known, set $z=b_m+1$.
+If $z=A_i$ for some already defined $A_i$ (that is, $i+k\le m$), put
+$b_{m+1}=z+1$. Otherwise put $b_{m+1}=z$. This constructs an infinite
+strictly increasing sequence. Set $a_i=A_i$ using this sequence.
+
+Every skipped integer occurs among the $a_i$. To check disjointness, if
+$b_{m+1}=z$ then no previously defined $a_i$ equals $z$, while the
+remaining ones exceed $b_{m+1}$ since $a_i>b_{i+k}$. If $b_{m+1}=z+1$
+then $z$ is an $a$-term and the separation between $a$-terms excludes
+$z+1$. Also $1$ is below every $a_i$. This proves existence. The same
+inequalities force each choice: in any solution $z$ can belong to $a$ only
+at an index with $i+k\le m$, and if it does, the next integer belongs to
+$b$. The construction is unique.
+\end{proof}
+
+\begin{theorem}\label{one}
+Let $u,v\ge1$ and $k=1$. Equation~\eqref{eq} has a solution precisely when
+\[
+ c\ge 3-u-2v\qquad\text{or}\qquad c=2-u-3v.
+\]
+Each such solution is unique.
+\end{theorem}
+\begin{proof}
+As the gaps of $a$ are at least two, $b_1$ is either two or three:
+otherwise both two and three would belong to $a$. If $b_1=2$, then
+$a_0=u+2v+c\ge3$. This gives the interval in the statement, throughout
+which Theorem~\ref{reg} applies. If $b_1=3$, then $a_0=2$ and
+$c=2-u-3v$.
+
+At this exceptional offset, delete $a_0,b_0$ and subtract two from all
+remaining terms. The resulting sequences $A_n=a_{n+1}-2$ and
+$B_n=b_{n+1}-2$ again partition the positive integers, $B_0=1$, and
+\[
+ A_n=u B_n+v B_{n+1}+u-v.
+\]
+The offset $u-v$ meets the bound $3-u-2v$, since $2u+v\ge3$. Conversely,
+adding two to every term of the translated solution and prepending
+$a_0=2,b_0=1$ gives exactly one solution at the exceptional offset.
+\end{proof}
+
+For $u=v=k=1$ the admissible offsets are $-2$ and all nonnegative
+integers. At $c=-2$ the sequences are explicitly
+\[
+ a_n=3n+2,\qquad b_n=n+1+\lfloor(n+1)/2\rfloor.
+\]
+Indeed, $b$ enumerates the positive integers congruent to zero or one
+modulo three, and $b_n+b_{n+1}-2=3n+2$ for either parity of $n$.
+This refutes the necessity assertion in Conjecture~20. The uniqueness
+in this example can also be obtained by the preceding translation from
+the $c=0$ case of the original authors' Theorem~1.
+
+\begin{thebibliography}{1}
+\bibitem{KM}
+C. Kimberling and P. J. C. Moses, Complementary equations with advanced
+subscripts, \emph{J. Integer Seq.} \textbf{24} (2021), article 21.3.3.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.html}{Journal record}.
+\end{thebibliography}
+\end{document}

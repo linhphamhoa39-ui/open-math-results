@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The dilation of the Fibonacci-run encoding}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The encoding of Eğecioğlu and Iršič sends an $n$-bit word to a vertex of
+the Fibonacci-run graph $R_{3n-1}$. We determine the maximum distance
+between the images of adjacent inputs, answering their Question 9.1.
+\end{abstract}
+
+A word is run-constrained if each maximal run of ones is followed by a
+strictly longer run of zeros. The vertices of $R_m$ are words of length
+$m$ that become run-constrained on appending two zeros, and edges join
+words differing at one coordinate. We work with the padded words of
+length $m+2$. Wei and Yang derive a general distance formula for pairs of
+vertices in terms of barriers \cite[Lemma 3.3]{WY}. Mollard describes the
+endpoint deletions on paths to zero \cite[Section 3]{M}. For the encoding
+here, an overlap argument and an alternating input determine the maximum.
+
+For $i\ge1$, put $S_i=1^i0^{i+1}$. The encoding of
+\cite[Section 9]{EI} replaces every maximal constant run of the input by
+$S_i$, where $i$ is its length. It prepends a zero when the first input
+bit is zero, then pads with zeros to length $3n+1$. Write $E(w)$ for the
+result, a padded vertex of $R_{3n-1}$. The Hamming weight of $E(w)$ is $n$.
+
+\begin{theorem}
+For $n\ge1$ the dilation
+$\max_{uv\in E(Q_n)}d_{R_{3n-1}}(E(u),E(v))$ equals $2n$ if $n\le2$
+and $2n-2$ if $n\ge3$.
+\end{theorem}
+\begin{proof}
+An endpoint of a one-run can be switched off while preserving the run
+condition. The one-run shortens and neighboring zero-runs can only grow
+or merge. In particular, a word containing a one at coordinate $i$ can be
+trimmed to that singleton: until only this one remains, remove an endpoint
+other than $i$. Any two encoded words can be joined in at most $2n$ steps
+through the zero word. If they have a common one, trimming to its
+singleton improves the bound to $2n-2$.
+
+Suppose $n\ge3$, and take adjacent inputs. Number coordinates starting at
+zero. When the first bits agree, their encoded words start their first
+one-run at the same coordinate. When the first bits differ, their
+remaining input bits agree. Let $a$ be the initial zero-run length of
+the zero-starting input. If $a=1$, the other input starts with at least
+two ones, so both encodings have a one at coordinate 1. If $a\ge3$, the
+encoding prefixes $0S_a$ and $S_1S_{a-1}$ share a one at coordinate 3.
+If $a=2$, the third input bit is one. The prefixes $0S_2$ and $S_1S_1$
+have equal length six, so the next block of both encodings starts with a
+one at coordinate 6.
+
+Take the alternating input $0101\ldots$ and flip the first bit.
+The first encoding has ones at $1,4,7,\ldots$. The second has ones at
+$0,1$ and then at $5,8,11,\ldots$. Their sole common one gives Hamming
+distance $2n-2$, hence every path between them has at least that length.
+In dimension one the images of 0 and 1 have disjoint supports. In
+dimension two the images of 00 and 10 have disjoint supports. In both
+cases Hamming distance attains $2n$.
+\end{proof}
+
+The supporting computation independently obtains dilations $2,4,4,6,8,10$
+by breadth-first search in the first six host graphs. The all-dimension
+theorem is also formalized in Lean 4 using the graph distance in mathlib.
+
+\begin{thebibliography}{1}
+\bibitem{EI} Ö. Eğecioğlu and V. Iršič, Fibonacci-run graphs II:
+Degree sequences, \emph{Discrete Applied Mathematics} \textbf{300}
+(2021), 56--71.
+\href{https://doi.org/10.1016/j.dam.2021.05.018}{doi:10.1016/j.dam.2021.05.018}.
+\bibitem{WY} J. Wei and Y. Yang, On a conjecture of Eğecioğlu and Iršič.
+\href{https://arxiv.org/abs/2401.14610}{arXiv:2401.14610}.
+\bibitem{M} M. Mollard, Distance cube polynomials of Fibonacci and Lucas-run graphs.
+\href{https://arxiv.org/abs/2410.19326}{arXiv:2410.19326}.
+\end{thebibliography}
+\end{document}

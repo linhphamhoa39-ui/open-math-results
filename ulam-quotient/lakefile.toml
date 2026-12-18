@@ -1,0 +1,6 @@
+name = "ulam-cylinder"
+version = "1.0.0"
+defaultTargets = ["Cylinder"]
+
+[[lean_lib]]
+name = "Cylinder"

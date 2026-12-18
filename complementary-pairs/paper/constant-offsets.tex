@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Offset equations for two complementary sequences}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the rows at offsets two, three and five of the equation
+$a_n=b_{2n}+b_{4n}+c$ of Kimberling and Moses, and characterize when adjacent
+rows differ by a constant. At offset one, the increasing sequence of
+exceptional indices satisfies no eventual constant-coefficient linear
+recurrence in characteristic zero. Its first differences attain precisely
+the integers one through five.
+\end{abstract}
+\section{Three constant offsets and the question after Example 11}
+
+Write \(A^{(c)}=(a^{(c)}_n)\), \(B^{(c)}=(b^{(c)}_n)\) for the increasing
+partition of the positive integers determined by \(b^{(c)}_0=1\) and
+\[
+  a^{(c)}_n=b^{(c)}_{2n}+b^{(c)}_{4n}+c .
+\]
+Theorem~1 of~\cite{KM} gives uniqueness. Conjectures~14--16 compare the rows at offsets two, three and five with the row at zero.
+
+\paragraph{The three formulas.}
+For every \(n\ge0\),
+\[
+ a^{(2)}_n=7n+4,\qquad a^{(3)}_n=7n+5,\qquad
+ a^{(5)}_n=
+ \begin{cases}7n+7,&3\mid n,\\7n+6,&3\nmid n.\end{cases}
+\]
+To verify the formulas, let \(s_t\) be the indicated offset from \(7t\).
+In the block \(7t+1,\ldots,7t+7\) place \(a_t\) at position \(s_t\).
+The increasing enumeration of the six remaining numbers is
+\[
+  b_{6t+r}=7t+r+1+[r+1\ge s_t]\qquad(0\le r<6).
+\]
+Both sequences increase, partition the positive integers, and satisfy \(b_0=1\).
+At index \(2j\) this gives \(2j+\lfloor j/3\rfloor+1+I_j\).
+For \(c=2,3\) the indicator \(I_j=[j\equiv2\pmod3]\), since the
+possible one-based positions at these sampled indices are \(1,3,5\).
+For \(c=5\) the omitted position is at least six and \(I_j=0\).
+Now put \(j=n,2n\) and use
+\(\lfloor n/3\rfloor+\lfloor2n/3\rfloor=n-[3\nmid n]\).
+For \(c=2,3\), the two indicators sum to \([3\nmid n]\).
+These identities give \(a_n=b_{2n}+b_{4n}+c\) in all three cases.
+
+Bogdanov proved in 2019 that \(a^{(0)}_n=7n+2+[3\nmid n]\).
+Subtracting this expression gives differences of \(2,3,5\) at multiples of
+three and \(1,2,3\) otherwise, in the order \(c=2,3,5\).
+This proves Conjectures~14--16.
+The \href{https://mathoverflow.net/questions/342867/difference-of-two-integer-sequences-all-zeros-and-ones}{original MathOverflow answer of October 1, 2019} also gives bounds for \(c=1\).
+
+\paragraph{Consecutive offsets.}
+For \(c\ge0\), the difference \(a^{(c+1)}_n-a^{(c)}_n\) is constant
+for all \(n\ge0\) exactly when \(c=2\). Its value is then one.
+Indeed, the difference at \(n=0\) is always one, since \(a^{(c)}_0=c+2\).
+If every entry shifts by one, put \(a=a^{(c)}, b=b^{(c)}\).
+Complementarity gives
+\(b^{(c+1)}_0=1\) and \(b^{(c+1)}_{j+1}=b_j+1\).
+Comparing the two defining equations at \(n\ge1\) yields
+\[
+  (b_{2n}-b_{2n-1})+(b_{4n}-b_{4n-1})=2.
+\]
+Each summand is positive. Thus \(b_j-b_{j-1}=1\) at every positive even \(j\).
+For any \(i\), let \(j\) be the first index with \(b_j>a_i\).
+Since \(b_0=1<a_i\), the two consecutive \(b\)-terms straddle \(a_i\) and
+have gap at least two. Hence \(j\) is odd. There are precisely \(i\) terms
+of \(a\) and \(j\) terms of \(b\) below \(a_i\), giving \(a_i-1=i+j\).
+In particular, \(a_i\equiv i\pmod2\).
+
+At \(i=0\), the parity condition makes \(c\) even. If \(c\ge4\), the first
+hole \(a_0=c+2\) comes after 5, so \(b_2=3, b_4=5\). This makes
+\(a_1=c+8\) even, in conflict with the parity condition. For \(c=0\),
+the value \(a_1=10\) also fails the condition. The explicit formulas above
+give \(a^{(3)}_n=a^{(2)}_n+1\), completing the classification.
+
+The paper defines the extrema \(m(c),M(c)\) using \(0\le n\le N=5000\)
+on p.~10, while the examples contemplate passing to unbounded \(n\).
+On the literal finite interval, infinitely many \(c\) give \(m(c)=M(c)=1\).
+In fact \(c\ge4N\) suffices. The first \(4N+1\) positive integers are then
+below both first holes and occupy positions \(0,\ldots,4N\) of both
+complementary sequences. Thus \(a^{(c)}_n=6n+c+2\) and
+\(a^{(c+1)}_n=6n+c+3\) throughout that interval. In particular
+\(c=20000\) already works for \(N=5000\).
+
+\section{Nonrecurrence at offset one}
+Write $a_n=7n+3+u_n$ at offset one. Bogdanov's 2019 bounds~\cite{Bogdanov},
+incorporated in Theorem~7 of~\cite{KM}, give $u_n\in\{0,1\}$.
+Let $r_0<r_1<\cdots$ list the indices where $u_n=1$, as in Conjecture~8.
+\begin{theorem}
+The sequence $r$ satisfies no constant-coefficient linear recurrence of
+positive order on any tail, over any field of characteristic zero.
+Its consecutive differences attain precisely $1,2,3,4,5$.
+The consecutive differences of $a$ attain precisely $6,7,8$.
+\end{theorem}
+\begin{proof}
+In the block $7t+1,\ldots,7t+7$ the one term of $a$ is $7t+3+u_t$.
+The other six entries give
+$b_{6t+j}=7t+j+1+[j\ge2+u_t]$. Substituting the three residues of
+$n$ in the defining equation gives
+\[
+ u_{3t}=0,\qquad u_{3t+1}=1-u_t,\qquad u_{3t+2}=1-u_{2t+1}.
+\]
+Conversely these identities define the bits inductively and verify
+the original equation by the same substitution.
+
+The classes $9t+1$ and $9t+5$ have bit one. Their union has gaps
+at most five and contains the first one. Pairs of consecutive one-bits
+with gaps one through five are, respectively,
+$(13,14),(5,7),(7,10),(1,5),(68,73)$, by the recurrence.
+Since $a_{n+1}-a_n=7+u_{n+1}-u_n$, its gaps lie between six and eight.
+All three occur because the bits at indices $0,1,2,3$ are $0,1,0,0$.
+
+Suppose the bits have a least positive eventual period $m$. If $3\nmid m$,
+then every residue modulo $m$ has arbitrarily large representatives $3t$,
+so the bits eventually vanish, contradicting $u_{9t+1}=1$.
+If $m=3d$, the identity $u_{3t+1}=1-u_t$ makes $d$ an eventual
+period, again a contradiction.
+
+If $r$ satisfied a linear recurrence on a tail, its first differences
+would satisfy the same recurrence there. Their five possible integer
+values remain distinct in characteristic zero. A block of as many
+differences as the order of the recurrence determines the next one.
+Some block repeats, so the differences are eventually periodic. Summing
+one period then gives $r_{n+q}=r_n+P$ eventually, for some $q,P>0$.
+The set of indices with $u_n=1$ would be eventually periodic with
+period $P$, which was just ruled out.
+\end{proof}
+
+The second clause of Conjecture~8 on p.~9 of~\cite{KM} prints differences
+of $a$ after defining $r$ and listing its terms. The two gap equalities
+above settle both readings.
+
+\begin{thebibliography}{1}
+\bibitem{KM}
+C. Kimberling and P. J. C. Moses, Complementary equations with advanced
+subscripts, \emph{J. Integer Seq.} \textbf{24} (2021), article 21.3.3.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.html}{Journal record}.
+\bibitem{Bogdanov} I. Bogdanov,
+\href{https://mathoverflow.net/questions/342867}{Answer on the differences of two integer sequences},
+MathOverflow, question 342867 (2019).
+\end{thebibliography}
+\end{document}
