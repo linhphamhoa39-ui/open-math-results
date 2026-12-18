@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\mex}{\operatorname{mex}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\title{Compatible expansions of subtraction games with bounded gaps and one pass}
+\author{}\date{1 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a finite subtraction set of minimum $a$ and maximum $b$ whose consecutive gaps are at most $a$, we determine every expansion preserving the one-pass Grundy sequence. One may adjoin arbitrary missing moves in $[a,b]$ and arbitrary larger moves with residue in $[3a,b]$ modulo $a+b$. We compute the ordinary and pass-available sequences and show that the gap condition is necessary for the ordinary interval formula. A finite displacement test also gives complete expansion classifications for some bases outside this family.
+\end{abstract}
+
+A position consists of a heap and a flag recording whether the shared pass remains available. A player may pass only when some positive subtraction is legal. Write $g_S(n)$ and $h_S(n)$ for the ordinary and pass-available Grundy values. If $I_n=\{n-s:s\in S,\ s\le n\}$, the former is the mex of $g_S(I_n)$, and the latter is the mex of $h_S(I_n)\cup\{g_S(n)\}$ when $I_n\ne\varnothing$, or zero otherwise. Low asks which finite $S$ are rigid in the sense that $h_T=h_S$ implies $g_T=g_S$ for every $T\supseteq S$~\cite[\S7]{low}. His Theorem~17 gives the full expansion classification when $a<b\le2a$.
+
+\begin{theorem}\label{main}
+Let $1\le a=\min S\le b=\max S$, and suppose consecutive elements of $S$ differ by at most $a$. Put $P=a+b$. For any $T\supseteq S$ of positive integers, $h_T=h_S$ if and only if
+\[
+ T\subseteq [a,b]\;\cup\;\{z>b:3a\le z\bmod P\le b\}.
+\]
+Every such expansion satisfies $g_T=g_S$, including infinite expansions.
+\end{theorem}
+
+\begin{proposition}\label{form}
+Set $G(n)=\fl{(n\bmod P)/a}$. Let $E(0)=0$, and for $j>0$ put $E(j)=j+1$ for odd $j$ and $E(j)=j-1$ for even $j$. Write $B(j)=j+[j\text{ even}]$. Under the gap hypothesis,
+\[
+ g_S(n)=G(n),\qquad h_S(n)=
+ \begin{cases}
+ E(\fl{n/a}) & n<P,\\
+ B(\fl{(n-a)/a}) & P\le n<P+a,\\
+ G(n-a) & n\ge P+a.
+ \end{cases}
+\]
+Conversely, for fixed endpoints $a,b$, the equality $g_S=G$ implies the gap hypothesis.
+\end{proposition}
+
+\begin{proof}
+For $k\ge0$, the predecessor interval $[k,k+a-1]$ is hit whenever $k+a\le n<k+a+b$. Indeed the corresponding move interval $[n-k-a+1,n-k]$ meets $[a,b]$. If it crosses either endpoint, that endpoint is a witness. Otherwise it is contained in $[a,b]$ and the gap hypothesis supplies a move. A second observation is that a cyclic displacement in $[a,b]$ always changes $G$. The two residues in $[0,P-1]$ differ linearly by at least $a$ in either order, whereas each value occupies just one block of width at most $a$.
+
+Write $n=qP+x$, $0\le x<P$, and let $j=\fl{x/a}$. Every block $qP+[va,va+a-1]$ for $v<j$ is hit by the first observation. The second excludes $G(n)$ itself, proving the ordinary mex identity. Conversely, if $s<b$ is a move, $n=s+a<P$ has $G(n)>0$, so some predecessor $y$ has $G(y)=0$. Then $y<a$ and hence $s<n-y\le s+a$. This supplies the required next move. For the full interval the ordinary formula appears in Zhang~\cite[proof of Prop.~4.1]{zhang}.
+
+For $a\le n<P$, the reachable predecessor blocks are indexed by $0,\ldots,j-1$, with $j=\fl{n/a}$, and the pass adds $j$. The mex of $\{E(0),\ldots,E(j-1),j\}$ is $E(j)$, as $E$ exchanges $1,2$ and then $3,4$ and so on. For $n=P+x$ with $x<a$, the predecessors lie in $[a+x,b+x]$. Both endpoints are reached, and the block observation hits every intervening block. Thus the pass adds zero to $E(1),\ldots,E(\fl{(b+x)/a})$, with mex $B(\fl{(b+x)/a})$.
+
+For $n=P+a+z$ with $0\le z<b$ put $j=\fl{z/a}$. An earlier predecessor $y<P+a$ satisfies $y\ge2a+z$ and $h_S(y)\ge\fl{(y-a)/a}\ge j+1$. Later predecessors have $y\le P+z$. Their translated values are strictly below $j$, and each $v<j$ occurs because $P+a+[va,va+a-1]$ is hit. The pass adds $j+1$, giving mex $j=G(n-a)$. These assertions prove the formula on this strip by induction. For $n\ge2P$, every predecessor is already in the translated region. Its values give exactly the ordinary options at $n-a$, while the pass adds $G(n)\ne G(n-a)$, proving the rest by induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Each $z\in T$ must separate $h_S(n)$ and $h_S(n+z)$ at every $n$ if $h_T=h_S$, since a mex cannot equal an option~\cite[Lemma~1]{low}. A move $z<a$ joins initial zeros. For $z>b$ write $d=z\bmod P$. The zero block of width $a$ in the translated tail forces $a\le d\le b$, hence $z\ge P+a$. If $d<2a$, the values at $0$ and $z$ are both zero. If $2a\le d<3a$, the values at $a$ and $a+z$ are both two. Necessity follows.
+
+For sufficiency, fill all holes in $[a,b]$ temporarily. Proposition~\ref{form} is unchanged, so every such move separates both sequences. For a larger admitted move put $u=d-a\in[2a,P-2a]$. Its ordinary separation follows from the cyclic blocks. In the pass sequence $h_S(n+z)=G(n+u)$ for every $n$. For $n<P$ the index $\fl{n/a}$ and its translate $G(n+u)$ differ by at least two, including a possible wrap. The value $h_S(n)$ lies within one of that index. For $n=P+x$, $x<a$, the index $\fl{(x+u)/a}$ lies strictly below $\fl{(b+x)/a}$ and hence below $h_S(n)$. For $n\ge P+a$, both values are ordinary translates separated by residue $d$. Thus every new option avoids the old mex in both recurrences. The original options still realize every smaller value. Terminal heaps stay the same, and induction proves simultaneous preservation. The rigidity consequence also follows from Low's Theorem~2 and Proposition~\ref{form}.
+\end{proof}
+
+\section*{A finite sufficient test for arbitrary bases}
+For a sequence $f$ let $C_f=\{z>0:f(n+z)\ne f(n)\text{ for every }n\}$. Suppose a finite nonempty base has $C_{h_S}\subseteq C_{g_S}$. Then all its pass-preserving expansions are precisely $S\subseteq T\subseteq C_{h_S}$, and they preserve the ordinary sequence. Necessity is Low's Lemma~1. For sufficiency, displacements in $C_{h_S}$ preserve the set of terminal positions, since all positions below the minimum move have value zero. They separate both sequences, so the same mex argument applies. This condition is sufficient for rigidity and does not decide it for every base.
+
+The finite base has jointly ultimately periodic $g_S,h_S$: beyond the greatest move, the last $\max S$ pairs determine the next pair, over a finite alphabet. Given a common starting index $N$ and period $p$, for each shift $z$ it suffices to test $n<N+p$. If $z\ge N$, membership of $z$ in $C_f$ depends only on $z\bmod p$. Consequently two tables with both coordinates below $N+p$ test the inclusion for the base and determine the entire expansion family when it holds.
+
+For $S=\{1,3,4\}$ the ordinary period from zero is $0101232$, and the pass sequence has prefix $021210342$ followed by repeated $1010323$. The two period words have different multiplicities of $2$ and $3$, so no translation relates them. Direct mex verification through index $19$ certifies the two words thereafter, since the largest move is four. Testing the shifts $1\le z<16$ gives $C_h\cap[1,15]=\{1,3,4,8,15\}$ and $C_g\cap[1,15]=\{1,3,4,6,8,10,11,13,15\}$. The allowed moves for all expansions are therefore $3,4$ and every positive integer congruent to $1$ modulo $7$. This example lies outside both the bounded-gap family and the tail-translation criterion in~\cite[Theorem~2]{low}.
+
+There is also an exact finite branch when $C_{h_S}$ is finite. This holds precisely when its table has no shift in $[N,N+p-1]$ (ignoring shift zero, which never separates). Every compatible expansion then lies in the fixed finite interval of sets $S\subseteq T\subseteq C_{h_S}$. Computing the joint recurrence periods of these finitely many candidates decides their compatibility. For Low's non-rigid example $S=\{5,7,14\}$, his Theorem~18 supplies $N=26$, $p=21$ and the common pass word for $S$ and $S\cup\{6\}$. Scanning $1\le z<47$ in that word gives $C_{h_S}=\{5,6,7,14\}$, all below $N$. Consequently those two sets exhaust the compatible expansions of Low's example. The gap and finite-test criteria leave the general classification in~\cite[\S7]{low} open.
+
+\begin{thebibliography}{9}
+\bibitem{low} R.~M. Low, \emph{Compatible expansions and rigidity in subtraction games with a single pass}, \href{https://arxiv.org/abs/2611.30147v2}{arXiv:2611.30147v2} (2026).
+\bibitem{zhang} S.~Zhang, \emph{On the linearity of the periods of subtraction games}, Theoret.
+Comput. Sci. \textbf{985} (2024), 114350. \href{https://doi.org/10.1016/j.tcs.2023.114350}{doi:10.1016/j.tcs.2023.114350}.
+\end{thebibliography}
+\end{document}
